@@ -607,6 +607,20 @@ video{max-width:100%}
 @media (max-width:720px){.room-nav{display:none}.room-track li{height:min(62vw,300px)}.room-track{margin-right:calc(-1*clamp(16px,4vw,48px));padding-right:clamp(16px,4vw,48px)}}
 @media (prefers-reduced-motion:reduce){.room-track{scroll-behavior:auto}}
 
+/* Platsen + Om oss i en sektion */
+.place{padding-block:clamp(56px,8vw,112px)}
+.place-row{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,6vw,96px)}
+.place-row+.place-row{margin-top:clamp(48px,7vw,88px);padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.place .rhythm{color:var(--moss-deep)}
+.place-about h2{margin-top:18px;font-size:clamp(2rem,3.3vw,2.9rem);line-height:1.1}
+.place-text{color:var(--ink-soft);max-width:36rem}
+.place-text p+p{margin-top:18px}
+.place-closing{margin-top:clamp(56px,8vw,104px)}
+@media (max-width:880px){.place-row{grid-template-columns:1fr;gap:18px}}
+/* Inne i husen som del av Faciliteter */
+.facilities .rooms{padding-block:0;margin-top:clamp(56px,8vw,104px)}
+.rooms-title{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin-top:18px}
+
 </style>
 </head>
 <body>
@@ -628,23 +642,13 @@ video{max-width:100%}
   <button class="menu-btn" id="menuBtn" aria-label="Meny" aria-expanded="false" aria-controls="mobileNav"><span></span></button></div>
   </div>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny"><button class="close" aria-label="Stäng">×</button><ul><li><a href="#platsen">Platsen</a></li><li><a href="#faciliteter">Faciliteter</a></li><li><a href="#rum">Inne i husen</a></li><li><a href="#hyra">Hyra platsen</a></li><li><a href="yggdrasil.html">Festivalen Yggdrasil</a></li><li><a href="#om">Om oss</a></li><li><a href="#boende">Frågor &amp; svar</a></li><li><a href="#boka">Kontakt</a></li><li><a href="#hitta">Hitta hit</a></li></ul><a class="btn solid" href="#boka">Kontakt</a><button class="lang-btn" type="button" style="margin-top:20px" aria-label="Switch to English">EN</button><button class="theme-txt" type="button" aria-pressed="false">Mörkgrönt läge</button></nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny"><button class="close" aria-label="Stäng">×</button><ul><li><a href="#platsen">Platsen</a></li><li><a href="#om">Om oss</a></li><li><a href="#faciliteter">Faciliteter</a></li><li><a href="#rum">Inne i husen</a></li><li><a href="#hyra">Hyra platsen</a></li><li><a href="yggdrasil.html">Festivalen Yggdrasil</a></li><li><a href="#boende">Frågor &amp; svar</a></li><li><a href="#boka">Kontakt</a></li><li><a href="#hitta">Hitta hit</a></li></ul><a class="btn solid" href="#boka">Kontakt</a><button class="lang-btn" type="button" style="margin-top:20px" aria-label="Switch to English">EN</button><button class="theme-txt" type="button" aria-pressed="false">Mörkgrönt läge</button></nav>
 
 <main id="top">
 
 <section class="hero">
   <video class="hero-bg" src="media/skute-drone-hero.mp4" poster="img/skute-drone-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="hero-shade"></div>
-  <div class="wrap hero-story" id="platsen">
-    <div>
-      <p class="eyebrow">Platsen</p>
-      <p class="rhythm">Landa · Mötas · Fira</p>
-    </div>
-    <div class="hero-story-text">
-      <p>Skutesjön ligger mitt i skogen. Granarna står tätt, marken är mjuk av mossa och stigarna slingrar sig under trädkronorna mellan husen och basturna, ut till gläntorna där eldplatserna ligger. Här och var öppnar sig skogen mot sjön, och en å rinner genom marken året om.</p>
-      <p>Hit kommer människor för att landa. För retreat, yoga, kurser och för att fira – och för ceremonier: kakaoceremonier hålls här ofta, liksom eldceremonier och svetthydda. Vi har byggt platsen med omsorg om det enkla: rent trä, sten, eld och rymd – så att det som händer här får ta plats.</p>
-    </div>
-  </div>
   <div class="wrap hero-inner">
     <p class="eyebrow light">Healingcenter · Nordisk natur</p>
     <h1>Där skogen<br class="h1br"> möter <em>vattnet</em></h1>
@@ -652,6 +656,31 @@ video{max-width:100%}
     <div class="hero-actions">
       <a class="btn solid light" href="#hyra">Hyr platsen</a>
     </div>
+  </div>
+</section>
+
+<section class="place" id="platsen">
+  <div class="wrap">
+    <div class="place-row">
+      <div>
+        <p class="eyebrow">Platsen</p>
+        <p class="rhythm">Landa · Mötas · Fira</p>
+      </div>
+      <div class="place-text">
+        <p>Skutesjön ligger mitt i skogen. Granarna står tätt, marken är mjuk av mossa och stigarna slingrar sig under trädkronorna mellan husen och basturna, ut till gläntorna där eldplatserna ligger. Här och var öppnar sig skogen mot sjön, och en å rinner genom marken året om.</p>
+        <p>Hit kommer människor för att landa. För retreat, yoga, kurser och för att fira – och för ceremonier: kakaoceremonier hålls här ofta, liksom eldceremonier och svetthydda. Vi har byggt platsen med omsorg om det enkla: rent trä, sten, eld och rymd – så att det som händer här får ta plats.</p>
+      </div>
+    </div>
+    <div class="place-row place-about" id="om">
+      <div>
+        <p class="eyebrow">Om oss</p>
+        <h2>Medkänsla och kärlek<br>som utgångspunkt</h2>
+      </div>
+      <div class="place-text">
+        <p>Skutesjön drivs av en organisation med intentionen att inspirera till medkänsla och kärlek. Vår vision är att vara värd för evenemang där alla kan ta del av livets visdom, upplyftande musik och jordens kulturer.</p>
+      </div>
+    </div>
+    <p class="closing-text place-closing">Kom hit för några dagar.<br><em>Ta med dig stillheten hem.</em></p>
   </div>
 </section>
 
@@ -726,25 +755,11 @@ video{max-width:100%}
       </li>
     </ul>
   </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="rooms" id="rum">
-  <div class="wrap">
+  <div class="wrap rooms" id="rum">
     <div class="fac-head">
       <div>
         <p class="eyebrow">Inne i husen</p>
-        <h2 style="margin-top:18px">Ljust, enkelt<br>och nära skogen.</h2>
+        <h3 class="rooms-title">Ljust, enkelt<br>och nära skogen.</h3>
       </div>
       <p class="lede">Yogasalen, köket, sovhuset och basturna – så som de ser ut i dag. Tryck på en bild för att se den större.</p>
     </div>
@@ -776,17 +791,6 @@ video{max-width:100%}
   </div>
 </section>
 
-<section class="hosts" id="om">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Om oss</p>
-      <h2 style="margin-top:18px">Medkänsla och kärlek<br>som utgångspunkt</h2>
-      <div class="measure" style="margin-top:24px;color:var(--ink-soft)">
-        <p>Skutesjön drivs av en organisation med intentionen att inspirera till medkänsla och kärlek. Vår vision är att vara värd för evenemang där alla kan ta del av livets visdom, upplyftande musik och jordens kulturer.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="hyra">
   <div class="wrap">
@@ -862,11 +866,6 @@ video{max-width:100%}
   </div>
 </section>
 
-<section class="closing">
-  <div class="wrap">
-    <p class="closing-text">Kom hit för några dagar.<br><em>Ta med dig stillheten hem.</em></p>
-  </div>
-</section>
 <section class="mailband" id="boka">
   <div class="wrap mail-grid">
     <div class="mail-left">
