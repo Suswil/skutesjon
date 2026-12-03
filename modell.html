@@ -290,9 +290,9 @@ const ROOMS_B = [
   {n:'Förråd',x0:6.6,x1:7.8,z0:2.8,z1:4.2,t:'serv',small:1},
   {n:'Expedition',x0:7.8,x1:11.3,z0:0,z1:4.2,t:'hall'},
   {n:'Kök',x0:-12,x1:-7.3,z0:1.6,z1:4.2,t:'wet'},
-  {n:'Försäljning',x0:-12,x1:-7.3,z0:4.2,z1:8.2,t:'serv'},
+  {n:'Kök · bänk & kyl',x0:-12,x1:-7.3,z0:4.2,z1:8.2,t:'wet'},
   {n:'Lilla samlingssalen',x0:-7.3,x1:0,z0:1.6,z1:8.2,t:'hall'},
-  {n:'Solaltan',x0:-14.8,x1:0,z0:8.2,z1:10.5,t:'deck',noFloor:1}
+  {n:'Solaltan',x0:-12.3,x1:0,z0:8.2,z1:10.5,t:'deck',noFloor:1}
 ];
 const ROOMS_M = [
   {n:'Bastu · dam',x0:0,x1:3.6,z0:0,z1:2.05,t:'wood'},
@@ -346,13 +346,12 @@ box(gM,0.1,1.0,0,0.9,0.1,1.95,MAT.wood); box(gM,1.0,1.6,0,0.45,0.1,1.95,MAT.wood
 box(gM,-3.4,-1.2,0,0.45,3.7,5.0,MAT.wood);
 box(gM,4.0,5.6,2.5,2.6,10.5,11.4,MAT.roof); // canopy over lower entrance
 // posts under the sun deck
-[-14.8,-12,-7.6,-3.9].forEach(x=>box(gM,x-0.08,x+0.08,0,2.8,10.34,10.5,MAT.wood));
-box(gM,-14.88,-14.72,0,2.8,8.2,8.36,MAT.wood);
+[-12.22,-7.6,-3.9].forEach(x=>box(gM,x-0.08,x+0.08,0,2.8,10.34,10.5,MAT.wood));
 // west stair well to the boiler room – stentrappa ner till källaren (markvåningen)
 box(gM,-14,-12.1,-0.3,-0.05,4.4,6.2,MAT.stone,false);
 for(let i=0;i<5;i++) box(gM,-16.6+i*0.5,-12.1,0,0.95-i*0.19,4.4,6.2,MAT.stone);
 // bruna plank som stänger in pelargången under solaltanen
-{ const plank=tmat(boards('#6b4b34',1,6)); box(gM,-14.8,0,0,2.8,10.38,10.48,plank); box(gM,-14.86,-14.76,0,2.8,8.2,10.48,plank); }
+{ const plank=tmat(boards('#6b4b34',1,6)); box(gM,-12.3,0,0,2.8,10.38,10.48,plank); box(gM,-12.36,-12.26,0,2.8,8.2,10.48,plank); }
 
 // Bottenvåning — slab, exterior, interior
 box(gB,0,11.3,2.8,3.0,0,10.5,MAT.slab); box(gB,-12,0,2.8,3.0,1.6,8.2,MAT.slab);
@@ -373,19 +372,40 @@ J('x',1.5,6.6,7.8,[]); J('x',2.8,6.6,7.8,[]);
 J('z',-7.3,1.6,8.2,[[4.2,5.4,'o',3.0,5.1]]);
 J('x',4.2,-12,-7.3,[[-11.0,-10.2,'o',3.0,5.1]]);
 box(gB,-11.9,-8.3,3.0,3.9,3.6,4.1,MAT.wood); // kitchen counter
-box(gB,-10.2,-8.3,3.0,4.0,4.5,4.9,MAT.wood); // sales counter
+// köket (6) och f.d. försäljningen (7), efter Suuuz skiss 2026-12-03
+{ const top=mat(0xe9e6df,{roughness:.5}), F=3.0;
+  box(gB,-9.3,-8.4,F+0.88,F+0.92,3.65,4.05,MAT.metal,false);                                   // spis på bänken mot rum 7
+  box(gB,-8.0,-7.42,F,F+0.88,1.72,4.1,MAT.wood); box(gB,-8.02,-7.4,F+0.88,F+0.92,1.7,4.12,top);   // bänk längs väggen mot rum 8
+  box(gB,-9.9,-8.0,F,F+0.88,1.72,2.3,MAT.wood); box(gB,-9.92,-8.0,F+0.88,F+0.92,1.7,2.32,top);    // diskbänk mot baksidan
+  box(gB,-9.4,-8.6,F+0.84,F+0.93,1.85,2.2,MAT.metal,false);
+  box(gB,-11.88,-11.3,F,F+0.88,5.15,7.55,MAT.wood); box(gB,-11.9,-11.28,F+0.88,F+0.92,5.13,7.57,top); // bänk längs gaveln
+  box(gB,-11.88,-11.28,F,F+1.9,4.35,5.1,MAT.white); box(gB,-11.88,-11.28,F,F+1.9,7.58,8.1,MAT.white); // två kylar
+  box(gB,-11.25,-10.0,F,F+0.88,7.6,8.1,MAT.wood); box(gB,-11.25,-10.0,F+0.88,F+0.92,7.58,8.12,top);    // bänk mot altansidan
+  // kamin i lilla samlingssalen vid skorstenen
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.36,1.1,14),MAT.white); k.position.set(-6.75,F+0.55,4.75); k.castShadow=true; gB.add(k);
+  box(gB,-6.82,-6.68,F+1.1,F+2.9,4.68,4.82,MAT.metal,false); }
 // three steps in the wide opening between the halls
 for(let i=0;i<3;i++) box(gB,0.1+i*0.3,0.4+i*0.3,3.0,3.0+0.06*(i+1),5.0,7.2,MAT.wood,false);
 // sun deck + railing
-box(gB,-14.8,0,2.8,3.0,8.2,10.5,MAT.deck);
-box(gB,-14.8,0,4.0,4.07,10.44,10.52,MAT.wood); box(gB,-14.88,-14.8,4.0,4.07,8.2,9.25,MAT.wood); box(gB,-14.8,-12,4.0,4.07,8.18,8.26,MAT.wood);
-for(let x=-14.7;x<0;x+=0.5) box(gB,x-0.025,x+0.025,3.0,4.0,10.46,10.5,MAT.wood,false);
-// trappa ner från solaltanens västra ände – fortsätter längs huset (västerut), inte ut från långsidan
-for(let i=0;i<11;i++){ const y=3.0-(i+1)*0.27, x=-14.8-(i+1)*0.28; box(gB,x,x+0.3,y,y+0.06,9.3,10.45,MAT.deck,false); }
-[9.27,10.48].forEach(z=>{ const L=Math.hypot(3.1,3.0), r=new THREE.Mesh(new THREE.BoxGeometry(L,0.2,0.06),MAT.wood); r.position.set(-16.35,1.6,z); r.rotation.z=Math.atan2(3.0,3.1); gB.add(r);
-  const hr=new THREE.Mesh(new THREE.BoxGeometry(L,0.06,0.06),MAT.wood); hr.position.set(-16.35,2.55,z); hr.rotation.z=Math.atan2(3.0,3.1); gB.add(hr);
-  box(gB,-17.95,-17.87,0,1.0,z-0.04,z+0.04,MAT.wood,false); });
-for(let z=8.3;z<9.3;z+=0.5) box(gB,-14.86,-14.82,3.0,4.0,z-0.025,z+0.025,MAT.wood,false);
+box(gB,-12.3,0,2.8,3.0,8.2,10.5,MAT.deck);
+box(gB,-12.3,0,4.0,4.07,10.44,10.52,MAT.wood); box(gB,-12.38,-12.3,4.0,4.07,8.2,9.25,MAT.wood);
+for(let x=-12.2;x<0;x+=0.5) box(gB,x-0.025,x+0.025,3.0,4.0,10.46,10.5,MAT.wood,false);
+// altanen slutar där huset slutar; trappan börjar där och går ner längs huset (västerut)
+for(let i=0;i<11;i++){ const y=3.0-(i+1)*0.27, x=-12.3-(i+1)*0.28; box(gB,x,x+0.3,y,y+0.06,9.3,10.45,MAT.deck,false); }
+[9.27,10.48].forEach(z=>{ const L=Math.hypot(3.1,3.0), r=new THREE.Mesh(new THREE.BoxGeometry(L,0.2,0.06),MAT.wood); r.position.set(-13.85,1.6,z); r.rotation.z=Math.atan2(3.0,3.1); gB.add(r);
+  const hr=new THREE.Mesh(new THREE.BoxGeometry(L,0.06,0.06),MAT.wood); hr.position.set(-13.85,2.55,z); hr.rotation.z=Math.atan2(3.0,3.1); gB.add(hr);
+  box(gB,-15.45,-15.37,0,1.0,z-0.04,z+0.04,MAT.wood,false); });
+for(let z=8.3;z<9.3;z+=0.5) box(gB,-12.36,-12.32,3.0,4.0,z-0.025,z+0.025,MAT.wood,false);
+// vedbod (västra halvan) och förråd (östra halvan) bakom huset
+(function(){ const g=new THREE.Group(); g.position.set(-13.9,1.9,-4.1); mainIn.add(g);
+  box(g,-4.4,4.4,0,0.15,-2.4,2.4,MAT.slab);
+  box(g,-4.4,4.4,0.15,2.5,-2.4,-2.25,MAT.red); box(g,-4.4,-4.25,0.15,2.5,-2.4,2.4,MAT.red); box(g,4.25,4.4,0.15,2.5,-2.4,2.4,MAT.red); box(g,-0.08,0.08,0.15,2.5,-2.4,2.4,MAT.red);
+  box(g,0.08,4.25,0.15,2.5,2.25,2.4,MAT.red); box(g,1.6,2.6,0.15,2.15,2.38,2.44,MAT.door,false);          // förrådet: stängt, dörr mot huset
+  [-4.3,-2.2,-0.1].forEach(x=>box(g,x-0.07,x+0.07,0.15,2.5,2.25,2.4,MAT.wood));                        // vedboden: öppen framsida
+  const ved=mat(0x8a6a4a,{roughness:1}); box(g,-4.1,-0.25,0.15,1.7,-2.1,0.6,ved);
+  for(let y=0.35;y<1.7;y+=0.3) box(g,-4.12,-0.23,y,y+0.03,0.6,0.62,mat(0xc2a27a),false);
+  const rf=new THREE.Mesh(new THREE.BoxGeometry(9.4,0.14,5.4),MAT.roof); rf.position.set(0,2.75,0); rf.rotation.x=0.08; rf.castShadow=true; g.add(rf);
+})();
 // north entrance porch
 box(gB,4.2,6.6,2.8,3.05,-1.7,0,MAT.stone);
 for(let i=0;i<4;i++) box(gB,4.4,6.4,1.9,3.05-(i+1)*0.23,-1.7-(i+1)*0.3,-1.7-i*0.3,MAT.stone);   // trappa upp till dörren på baksidan
@@ -427,7 +447,13 @@ roomFloors(gB,ROOMS_B,3.0,'B',mainIn);
   const nx=X.length;
   for(let j=0;j<Z.length-1;j++) for(let i=0;i<nx-1;i++){ const a=j*nx+i,b=a+1,c=a+nx,d=c+1; idx.push(a,c,b,b,c,d); }
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,mat(0x9aa982)); m.receiveShadow=true; mainIn.add(m);
+  // asfalt väster om huset, vid garaget och ner mot vägen (vertexfärg)
+  const ASF=[[-33.1,17.6],[-24.4,4.7],[-19.9,3.5],[-16.8,3.6],[-15.7,-1.5],[-14.6,-1.5],[-16,3.5],[-16.4,8.2],[-15.6,10.8],[-13.8,13.4],[-10.4,14.5],[-7.9,15.8],[0,17.1],[0,17.6]];
+  const inA=(x,z)=>{let c=false;for(let i=0,j=ASF.length-1;i<ASF.length;j=i++){const[xi,zi]=ASF[i],[xj,zj]=ASF[j];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c;}return c;};
+  const col=[]; const cg=new THREE.Color(0x9aa982), ca=new THREE.Color(0x5d5f60);
+  for(let i=0;i<pos.length;i+=3){ const c=inA(pos[i],pos[i+2])?ca:cg; col.push(c.r,c.g,c.b); }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95})); m.receiveShadow=true; mainIn.add(m);
 })();
 
 /* ================= LÄGERGÅRDEN (övernattning, bygglov 1994) ================= */
