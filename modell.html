@@ -226,7 +226,7 @@ const MAT = {
   solar: tmat(solarTex,{roughness:.22,metalness:.35}), white: mat(0xeeeeea), blue: tmat(boards('#8197a7',1,7)), gravel: tmat(gravelTex), lawn: tmat(lawnTex),
   glass: mat(0x9cc2d1,{roughness:.12,metalness:.15,transparent:true,opacity:.5,depthWrite:false}),
   door: tmat(boards('#6a4e39',.9,5)), wood: tmat(plankTex('#b08f69',1,3)), deck: tmat(plankTex('#9a7b5c',1.2,8)), slab: mat(0xc9c3b6),
-  red: tmat(boards('#8a3528',1,6)), trim: mat(0xf1eee7), plinth: tmat(speckle('#6e6b65',1.2,.1,1600,2)), stone: tmat(speckle('#8b8a84',1,.18,2200,3)),
+  red: tmat(boards('#8a3528',1,6)), mint: tmat(boards('#a9c2b0',1,6)), trim: mat(0xf1eee7), plinth: tmat(speckle('#6e6b65',1.2,.1,1600,2)), stone: tmat(speckle('#8b8a84',1,.18,2200,3)),
   frame: mat(0xf3f0ea,{roughness:.6}), dframe: mat(0x2e2722,{roughness:.6}), metal: mat(0x3b3f41,{roughness:.45,metalness:.6})
 };
 const FLOOR = {hall:0xd9c6a2, wet:0xc3d2d8, serv:0xd5d1c7, bed:0xdcccad};
@@ -419,12 +419,12 @@ const dormOuter = new THREE.Group(); dormOuter.position.set(82.5,0,-74.6); dormO
 const dormIn = new THREE.Group(); dormIn.position.set(-8.25,0,-4.15); dormOuter.add(dormIn);
 const dRoof = new THREE.Group(); dormIn.add(dRoof);
 box(dormIn,0,20.5,0,0.4,0,8.3,MAT.plinth);
-const DW=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.red,0.18,0.09);
+const DW=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.mint,0.18,0.09);
 const DI=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.int,0.1);
 const win=(c,w)=>[c-w/2,c+w/2,'w',1.3,2.5];
 DW('x',0,0,20.5,[1.55,4.65,7.75,10.85,13.95].map(c=>win(c,1.2)).concat([[15.9,16.6,'w',1.8,2.5],win(18.8,1.2)]));
 DW('x',8.3,0,20.5,[[0.8,2.0,'w',1.3,2.5],[2.4,3.6,'w',1.3,2.5],[5.0,5.6,'w',1.8,2.5],win(7.75,1.2),win(10.85,1.2),win(13.95,1.2),[15.8,16.7,'d',0.4,2.5],win(18.8,1.2)]);
-DW('z',0,0,8.3,[[1.2,2.4,'w',1.3,2.5],[3.7,4.6,'d',0.4,2.5],[6.0,7.4,'w',1.3,2.5]]);
+DW('z',0,0,8.3,[[3.7,4.6,'d',0.4,2.5]]);
 DW('z',20.5,0,8.3,[[1.2,2.4,'w',1.3,2.5],[5.9,7.1,'w',1.3,2.5]]);
 DI('x',3.55,0,15.5,[0,3.1,6.2,9.3,12.4].map(x=>[x+2.0,x+2.8,'o',0.4,2.5]));
 DI('x',4.75,0,15.5,[[1.6,3.0,'o',0.4,2.5],[4.6,5.4,'o',0.4,2.5],[6.5,7.3,'o',0.4,2.5],[9.6,10.4,'o',0.4,2.5],[12.7,13.5,'o',0.4,2.5]]);
@@ -439,10 +439,43 @@ DI('z',17,0,3.55,[]); DI('z',17,4.75,8.3,[]);
 [6.2,9.3,12.4].forEach(x=>{ box(dormIn,x+0.15,x+0.95,0.4,0.85,6.2,8.15,MAT.wood); box(dormIn,x+2.15,x+2.95,0.4,0.85,6.2,8.15,MAT.wood); });
 // altan 4 x 10 m, entrance steps
 box(dormIn,-4,0,0.2,0.4,-0.85,9.15,MAT.deck);
-box(dormIn,-4.05,-3.97,0.4,1.4,-0.85,9.15,MAT.wood);
+box(dormIn,-4.05,-3.97,0.4,1.4,-0.85,3.4,MAT.wood); box(dormIn,-4.05,-3.97,0.4,1.4,4.9,9.15,MAT.wood);
+// trappsteg ner från öppningen
+box(dormIn,-4.45,-4,0,0.27,3.4,4.9,MAT.wood); box(dormIn,-4.85,-4.45,0,0.13,3.4,4.9,MAT.wood);
 box(dormIn,15.5,17.2,0,0.27,8.3,8.9,MAT.stone); box(dormIn,15.5,17.2,0,0.13,8.9,9.5,MAT.stone);
-box(dRoof,-0.5,21,3.0,3.22,-0.5,8.8,MAT.roof);
-box(dRoof,-0.52,21.02,2.92,3.0,-0.52,8.82,MAT.trim);
+// sadeltak med vind (nock längs huset)
+(function(){
+  const H0=3.0, RID=5.15, CZ=4.15, HALF=4.15, OV=0.5;
+  // vindens gavelkropp (samma panel som fasaden)
+  const tri=new THREE.Shape([[0,H0],[-8.3,H0],[-CZ,RID-0.12]].map(([u,v])=>new THREE.Vector2(u,v)));
+  const ag=new THREE.ExtrudeGeometry(tri,{depth:20.5,bevelEnabled:false}); ag.rotateY(Math.PI/2);
+  const attic=new THREE.Mesh(ag,MAT.mint); attic.castShadow=true; attic.receiveShadow=true; dRoof.add(attic);
+  // takfall
+  const slope=Math.atan2(RID-H0,HALF), run=HALF+OV, L=run/Math.cos(slope);
+  [-1,1].forEach(s=>{
+    const g=new THREE.BoxGeometry(21.5,0.16,L); const m=new THREE.Mesh(g,MAT.roof); m.castShadow=true; m.receiveShadow=true;
+    const zc=CZ+s*(run/2), yc=RID-(run/2)*Math.tan(slope)+0.08;
+    m.position.set(10.25,yc,zc); m.rotation.x=s*slope; dRoof.add(m);
+  });
+  box(dRoof,-0.5,21,RID-0.02,RID+0.14,CZ-0.12,CZ+0.12,MAT.trim);           // nockplåt
+  // vita vindskivor längs gavlarna
+  [[-0.06,0.0],[20.5,20.56]].forEach(([x0,x1])=>{ [-1,1].forEach(s=>{
+    const g=new THREE.BoxGeometry(0.08,0.22,L); const m=new THREE.Mesh(g,MAT.trim); m.position.set((x0+x1)/2+(x0<1?-0.5:0.5),RID-(run/2)*Math.tan(slope)+0.02,CZ+s*(run/2)); m.rotation.x=s*slope; dRoof.add(m); }); });
+  // litet vindsfönster i varje gavel
+  [[-0.03,'x0'],[20.53,'x1']].forEach(([x])=>{ box(dRoof,x-0.03,x+0.03,3.55,4.35,3.75,4.55,MAT.trim,false); box(dRoof,x-0.05,x+0.05,3.62,4.28,3.82,4.48,MAT.glass||MAT.trim,false); });
+})();
+// farstu framför dörren: litet sadeltak, sidoväggar och en bänk på var sida
+(function(){
+  const X0=-1.9, Z0=3.0, Z1=5.3;
+  [[Z0,Z0+0.1],[Z1-0.1,Z1]].forEach(([a,b])=>{ box(dormIn,X0,0,0.4,1.3,a,b,MAT.mint); box(dormIn,X0,X0+0.1,0.4,2.5,a,b,MAT.trim); });
+  box(dormIn,X0+0.15,-0.15,0.4,0.85,Z0+0.12,Z0+0.52,MAT.wood); box(dormIn,X0+0.15,-0.15,0.4,0.85,Z1-0.52,Z1-0.12,MAT.wood);
+  const H0=2.55, RID=3.25, CZ=(Z0+Z1)/2, run=(Z1-Z0)/2+0.25, slope=Math.atan2(RID-H0,run-0.25), L=run/Math.cos(slope);
+  [-1,1].forEach(s=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.1,L),MAT.roof); m.castShadow=true;
+    m.position.set(X0/2-0.1,RID-(run/2)*Math.tan(slope)+0.05,CZ+s*(run/2)); m.rotation.x=s*slope; dRoof.add(m); });
+  const tri=new THREE.Shape([[-(Z0),H0],[-(Z1),H0],[-CZ,RID-0.06]].map(([u,v])=>new THREE.Vector2(u,v)));
+  const gg=new THREE.ExtrudeGeometry(tri,{depth:0.08,bevelEnabled:false}); gg.rotateY(Math.PI/2); gg.translate(X0,0,0);
+  dRoof.add(new THREE.Mesh(gg,MAT.trim));
+})();
 const ROOMS_D = [
   {n:'Rum 1',x0:0,x1:3.1,z0:0,z1:3.55,t:'bed'},{n:'Rum 2',x0:3.1,x1:6.2,z0:0,z1:3.55,t:'bed'},{n:'Rum 3',x0:6.2,x1:9.3,z0:0,z1:3.55,t:'bed'},
   {n:'Rum 4',x0:9.3,x1:12.4,z0:0,z1:3.55,t:'bed'},{n:'Rum 5',x0:12.4,x1:15.5,z0:0,z1:3.55,t:'bed'},
@@ -550,7 +583,7 @@ addLabel('Kilen','',scene,...(()=>{const p=P(930,860);return [p[0],1,p[1]]})(),'
 addLabel('Fotbollsplan','',scene,fx,1,fz,'site','site');
 addLabel('Ån','',scene,...(()=>{const p=P(770,700);return [p[0]+6,1,p[1]]})(),'site','site');
 addLabel('Gemenskapshuset','2 våningar · ≈ 400 m²',mainOuter,0,9.5,0,'bldg','bldg');
-addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,5.5,0,'bldg','bldg');
+addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,6.6,0,'bldg','bldg');
 
 /* ================= SKOG, VASS & DETALJER ================= */
 (function nature(){
@@ -685,7 +718,7 @@ addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,5.5,0,'bldg'
   box(dormIn,-0.12,20.62,0.38,0.5,-0.12,-0.08,MAT.trim,false); box(dormIn,-0.12,20.62,0.38,0.5,8.38,8.42,MAT.trim,false);
   box(dormIn,-0.12,-0.08,0.38,0.5,-0.12,8.42,MAT.trim,false); box(dormIn,20.58,20.62,0.38,0.5,-0.12,8.42,MAT.trim,false);
   // räcke på lägergårdens altan
-  for(let z=-0.75;z<9.1;z+=0.45) box(dormIn,-3.98,-3.94,0.4,1.4,z-0.02,z+0.02,MAT.wood,false);
+  for(let z=-0.75;z<9.1;z+=0.45){ if(z>3.35&&z<4.95) continue; box(dormIn,-3.98,-3.94,0.4,1.4,z-0.02,z+0.02,MAT.wood,false); }
   box(dormIn,-4,0,1.36,1.44,-0.87,-0.81,MAT.wood,false); box(dormIn,-4,0,1.36,1.44,9.11,9.17,MAT.wood,false);
   // Flaggstänger: knopp
   [[-2.2,18.2],[9.6,18.2]].forEach(([x,z])=>{ const k=new THREE.Mesh(new THREE.SphereGeometry(.1,12,8),mat(0xd9c27a,{metalness:.6,roughness:.35})); k.position.set(x,8.6,z); mainIn.add(k); });
