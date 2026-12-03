@@ -128,7 +128,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <p class="hint">Dra för att vrida · pilarna, högerklick eller två fingrar för att flytta dig · scrolla eller nyp för att zooma</p>
 </div>
 <nav class="bar" id="bar" aria-label="Styr 3D-modellen">
-  <div class="grp"><span class="glabel">Vy</span><div class="seg" id="vmode"><button data-v="out" aria-pressed="true">Utsida</button><button data-v="in">Insida</button></div></div>
+  <div class="grp"><span class="glabel">Vy</span><div class="seg" id="vmode"><button data-v="out" aria-pressed="true">Utsida</button><button data-v="in">Insida</button><button data-v="low">Låga väggar</button></div></div>
   <div class="grp" id="floorGrp" hidden><span class="glabel">Våning</span><div class="seg" id="floors"><button data-mode="B" aria-pressed="true">Bottenvåning</button><button data-mode="M">Markvåning</button></div></div>
   <div class="grp"><span class="glabel">Visa</span><div class="seg" id="views"><button data-view="all" aria-pressed="true">Allt</button><button data-view="main">Gemenskapshuset</button><button data-view="dorm">Lägergården</button><button data-view="out">Utomhus</button></div></div>
   <div class="grp"><span class="glabel">Vinkel</span><div class="seg" id="angle"><button data-a="tilt" aria-pressed="true">Snett</button><button data-a="top">Uppifrån</button><button data-a="l" aria-label="Vrid vänster" title="Vrid vänster">↺</button><button data-a="r" aria-label="Vrid höger" title="Vrid höger">↻</button></div></div>
@@ -246,11 +246,14 @@ function box(g,x0,x1,y0,y1,z0,z1,m,shadow){
 function worldUV(geo,o){ const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv; if(!uv) return;
   for(let i=0;i<p.count;i++){ const x=p.getX(i)+o.x,y=p.getY(i)+o.y,z=p.getZ(i)+o.z, ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i));
     if(ax>.5) uv.setXY(i,z,y); else if(ay>.5) uv.setXY(i,x,z); else uv.setXY(i,x,y); } uv.needsUpdate=true; }
+/* alla väggdelar, så att de kan sänkas i läget "Låga väggar" */
+const WALLS=[];
 /* Wall along an axis. axis 'x' => runs along x at z=fixed. ops: [from,to,type,sillY,topY] with absolute coordinates. */
 function W(g,axis,fixed,a,b,y0,y1,ops,m,t,ext){
   ops = (ops||[]).slice().sort((p,q)=>p[0]-q[0]); m = m||MAT.ext; t = t||0.2; ext = ext||0;
   const seg=(s0,s1,ya,yb,mm,th,sh)=>{ if(s1-s0<0.001||yb-ya<0.001) return; th=th||t;
-    if(axis==='x') box(g,s0,s1,ya,yb,fixed-th/2,fixed+th/2,mm,sh); else box(g,fixed-th/2,fixed+th/2,ya,yb,s0,s1,mm,sh); };
+    const me = axis==='x' ? box(g,s0,s1,ya,yb,fixed-th/2,fixed+th/2,mm,sh) : box(g,fixed-th/2,fixed+th/2,ya,yb,s0,s1,mm,sh);
+    WALLS.push({m:me,base:y0}); };
   let cur = a-ext;
   for(const [o0,o1,type,sill,top] of ops){
     const s = sill==null? y0 : sill, tp = top==null? y0+2.1 : top;
@@ -910,7 +913,7 @@ addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,6.6,0,'bldg'
 // omgivningsreflex: dämpad på matta ytor, full på vatten, glas och solpaneler
 scene.traverse(o=>{ if(!o.material) return; const m=o.material; const shiny=m.roughness!=null&&m.roughness<.4; m.envMapIntensity=shiny?1:.45; });
 /* ================= UI / state ================= */
-let mode='ext', inside=false, floor='B', labelsOn=true, filter='all', tween=null;
+let mode='ext', inside=false, lowWalls=false, floor='B', labelsOn=true, filter='all', tween=null;
 const groupOf=L=> L.tag==='B'||L.tag==='M' ? 'main' : L.tag==='dorm' ? 'dorm' : L.tag==='site' ? 'out' : (L.parent===mainOuter?'main':'dorm');
 const GROUPS=[['main','Gemenskapshuset'],['dorm','Lägergården'],['out','Utomhus']];
 // numrera: gemenskapshuset (byggnad, bottenvåning, markvåning), lägergården, utomhus
@@ -928,8 +931,15 @@ function labelActive(L){
   return L.tag===floor;
 }
 function setMode(m){ mode=m; gRoof.visible=(m==='ext'); gB.visible=(m!=='M'); dRoof.visible=(m==='ext'); }
-function applyMode(){ setMode(inside?floor:'ext');
-  document.querySelectorAll('#vmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(inside?'in':'out')));
+// låga väggar: väggarna kapas en meter över golvet (som en planritning i 3D)
+dormIn.traverse(o=>{ if(o.isMesh && o.material===MAT.trim && o.geometry.parameters && o.geometry.parameters.height>2) WALLS.push({m:o,base:0.4}); });
+WALLS.forEach(w=>{ w.oy=w.m.position.y; w.h=w.m.geometry.parameters.height; });
+function setWalls(low){ WALLS.forEach(w=>{ const m=w.m, ya=w.oy-w.h/2, yb=w.oy+w.h/2, cut=w.base+1.0;
+  if(!low){ m.scale.y=1; m.position.y=w.oy; m.visible=true; return; }
+  if(ya>=cut-0.001){ m.visible=false; return; }
+  const top=Math.min(yb,cut); m.visible=true; m.scale.y=(top-ya)/w.h; m.position.y=(ya+top)/2; }); }
+function applyMode(){ setMode(inside?floor:'ext'); setWalls(inside&&lowWalls);
+  document.querySelectorAll('#vmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(inside?(lowWalls?'low':'in'):'out')));
   document.querySelectorAll('#floors button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===floor));
   $('#floorGrp').hidden=!inside || filter==='dorm' || filter==='out'; }
 const VIEWS={
@@ -956,7 +966,7 @@ function focusMarker(n){
   ordered.forEach(x=>x.el.classList.toggle('hl',x===L)); clearTimeout(hlT); hlT=setTimeout(()=>L.el.classList.remove('hl'),3200);
 }
 labelLayer.addEventListener('click',e=>{ const b=e.target.closest('.mk'); if(b) focusMarker(+b.textContent); });
-$('#vmode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; inside=b.dataset.v==='in';
+$('#vmode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; inside=b.dataset.v!=='out'; lowWalls=b.dataset.v==='low';
   if(inside && filter==='all') setFilter('main'); else applyMode(); });
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; floor=b.dataset.mode; inside=true; if(filter!=='main') setFilter('main'); else applyMode(); });
 $('#views').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setFilter(b.dataset.view); });
