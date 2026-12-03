@@ -484,10 +484,10 @@ DI('x',4.75,0,15.5,[[1.6,3.0,'o',0.4,2.5],[4.6,5.4,'o',0.4,2.5],[6.5,7.3,'o',0.4
 [3.1,6.2,9.3,12.4].forEach(x=>DI('z',x,0,3.55,[]));
 [4.3,6.2,9.3,12.4].forEach(x=>DI('z',x,4.75,8.3,[]));
 DI('z',15.5,0,7.3,[[3.55,4.75,'o',0.4,2.5]]);
-DI('x',3.55,15.5,17.9,[[15.8,16.6,'o',0.4,2.5],[17.05,17.8,'o',0.4,2.5]]);
-DI('x',4.75,15.5,17.9,[[15.8,16.8,'o',0.4,2.5],[17.05,17.8,'o',0.4,2.5]]);
-DI('z',17.9,3.55,4.75,[]); DI('x',4.15,17.9,20.5,[]);
-DI('z',17,0,3.55,[]); DI('z',17,4.75,7.3,[]);
+// efter Suuuz skiss 2026-12-03: hallen öppen mot entrén, en vägg rakt över vid x=17 med dörr in till 34 och 36
+DI('x',3.55,15.5,17,[[15.8,16.6,'o',0.4,2.5]]);
+DI('x',4.15,17,20.5,[]);
+DI('z',17,0,7.3,[[2.5,3.3,'d',0.4,2.5],[4.9,5.7,'d',0.4,2.5]]);
 // beds in the bedrooms
 // våningssängar: rum 1–4, 6 och 7 har en dubbel våningssäng (2 under + 2 över) och en enkel (1 under + 1 över); rum 5 och 8 två enkla
 const BUNK_SHEET=mat(0xf4f1ea,{roughness:.95}), BUNK_BLANKET=mat(0xb9c4b4,{roughness:.95});
@@ -556,9 +556,9 @@ const ROOMS_D = [
   {n:'Kök',x0:0,x1:4.3,z0:4.75,z1:8.3,t:'hall'},{n:'WC',x0:4.3,x1:6.2,z0:4.75,z1:8.3,t:'wet'},
   {n:'Rum 6',x0:6.2,x1:9.3,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 7',x0:9.3,x1:12.4,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 8',x0:12.4,x1:15.5,z0:4.75,z1:8.3,t:'bed'},
   {n:'Korridor',x0:0,x1:15.5,z0:3.55,z1:4.75,t:'serv',small:1},
-  {n:'Städskrubb',x0:15.5,x1:17,z0:0,z1:3.55,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:0,z1:3.55,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:3.55,z1:4.15,t:'wet',small:1},
-  {n:'Hall',x0:15.5,x1:17.9,z0:3.55,z1:4.75,t:'serv',small:1},
-  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:7.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:7.3,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
+  {n:'Städskrubb',x0:15.5,x1:17,z0:0,z1:3.55,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:0,z1:3.55,t:'wet'},{n:'',x0:17,x1:20.5,z0:3.55,z1:4.15,t:'wet',small:1},
+  {n:'Hall',x0:15.5,x1:17,z0:3.55,z1:4.75,t:'serv',small:1},
+  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:7.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:7.3,t:'wet'},{n:'',x0:17,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
   {n:'Altan',x0:-4,x1:0,z0:-0.85,z1:9.15,t:'deck',noFloor:1}
 ];
 roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
@@ -577,7 +577,7 @@ roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
   box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,0.1,0.75,curtain,false); box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,1.35,2.0,curtain,false);
   // 36: två duschar (mindre utrymme efter indraget), draperi emellan
   box(dormIn,D0,20.5,F,F+0.05,6.25,7.2,MAT.slab,false);
-  box(dormIn,19.74,19.76,F+0.3,F+2.1,6.25,7.2,curtain,false); box(dormIn,19.73,19.77,F+2.1,F+2.13,6.25,7.2,MAT.metal,false);
+  box(dormIn,19.74,19.76,F+0.3,F+2.1,6.25,7.2,curtain,false); box(dormIn,D0,19.55,F+0.3,F+2.1,6.24,6.26,curtain,false); box(dormIn,19.95,20.45,F+0.3,F+2.1,6.24,6.26,curtain,false); box(dormIn,19.73,19.77,F+2.1,F+2.13,6.25,7.2,MAT.metal,false);
   [19.37,20.12].forEach(x=>box(dormIn,x-0.05,x+0.05,F+1.9,F+2.0,7.1,7.16,MAT.metal,false));
   // handfat mot väggen mitt emot duscharna
   [[0.55,0.28],[1.6,0.28],[6.45,0.23],[7.0,0.23]].forEach(([z,w])=>{ box(dormIn,17.1,17.55,F+0.78,F+0.9,z-w,z+w,MAT.white); box(dormIn,17.06,17.1,F+1.15,F+1.85,z-w+0.03,z+w-0.03,MAT.glass,false); });
