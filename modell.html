@@ -423,7 +423,7 @@ const DW=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.mint,0.18,0.09);
 const DI=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.int,0.1);
 const win=(c,w)=>[c-w/2,c+w/2,'w',1.3,2.5];
 DW('x',0,0,20.5,[1.55,4.65,7.75,10.85,13.95].map(c=>win(c,1.2)).concat([[15.9,16.6,'w',1.8,2.5],win(18.8,1.2)]));
-DW('x',8.3,0,15.5,[[0.8,2.0,'w',1.3,2.5],[2.4,3.6,'w',1.3,2.5],[5.0,5.6,'w',1.8,2.5],win(7.75,1.2),win(10.85,1.2),win(13.95,1.2)]);
+DW('x',8.3,0,15.5,[[0.8,2.0,'w',1.3,2.5],[2.4,3.6,'w',1.3,2.5],win(7.75,1.2),win(10.85,1.2),win(13.95,1.2)]);
 DW('x',8.3,17.0,20.5,[win(18.8,1.2)]);
 // indraget entréparti vid andra dörren: 1,5 m brett, 1 m in, klätt i trä, taket går över som vanligt
 W(dormIn,'x',7.3,15.5,17.0,0.4,3.0,[[15.8,16.7,'d',0.4,2.5]],MAT.wood,0.18,0.09);
@@ -489,7 +489,7 @@ box(dormIn,15.5,17.0,0,0.27,8.3,8.9,MAT.stone); box(dormIn,15.5,17.0,0,0.13,8.9,
 const ROOMS_D = [
   {n:'Rum 1',x0:0,x1:3.1,z0:0,z1:3.55,t:'bed'},{n:'Rum 2',x0:3.1,x1:6.2,z0:0,z1:3.55,t:'bed'},{n:'Rum 3',x0:6.2,x1:9.3,z0:0,z1:3.55,t:'bed'},
   {n:'Rum 4',x0:9.3,x1:12.4,z0:0,z1:3.55,t:'bed'},{n:'Rum 5',x0:12.4,x1:15.5,z0:0,z1:3.55,t:'bed'},
-  {n:'Samlingsrum',x0:0,x1:4.3,z0:4.75,z1:8.3,t:'hall'},{n:'WC',x0:4.3,x1:6.2,z0:4.75,z1:8.3,t:'wet'},
+  {n:'Kök',x0:0,x1:4.3,z0:4.75,z1:8.3,t:'hall'},{n:'WC',x0:4.3,x1:6.2,z0:4.75,z1:8.3,t:'wet'},
   {n:'Rum 6',x0:6.2,x1:9.3,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 7',x0:9.3,x1:12.4,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 8',x0:12.4,x1:15.5,z0:4.75,z1:8.3,t:'bed'},
   {n:'Korridor',x0:0,x1:15.5,z0:3.55,z1:4.75,t:'serv',small:1},
   {n:'Bad',x0:15.5,x1:17,z0:0,z1:3.55,t:'wet'},{n:'TV-rum',x0:17,x1:20.5,z0:0,z1:3.55,t:'hall'},
@@ -498,6 +498,24 @@ const ROOMS_D = [
   {n:'Altan',x0:-4,x1:0,z0:-0.85,z1:9.15,t:'deck',noFloor:1}
 ];
 roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
+// lägergårdens kök (efter Suuuz skiss): bänk med diskho mot WC-väggen, bänk längs fönsterväggen som slutar med kyl,
+// soffa mot korridorväggen, bord + soffa mot gaveln, hylla vid gaveln
+(function(){ const F=0.4, M=MAT, sofa=mat(0x8d8f84,{roughness:.95}), counter=mat(0xe9e6df,{roughness:.5});
+  // bänkar (underskåp + bänkskiva)
+  box(dormIn,3.45,4.25,F,F+0.86,4.85,6.9,M.wood); box(dormIn,3.43,4.27,F+0.86,F+0.9,4.83,6.92,counter);   // djupare del
+  box(dormIn,3.65,4.25,F,F+0.86,6.9,8.2,M.wood);  box(dormIn,3.63,4.27,F+0.86,F+0.9,6.9,8.22,counter);    // med diskho
+  box(dormIn,3.78,4.12,F+0.84,F+0.91,7.2,7.75,M.metal,false);                                           // zink
+  box(dormIn,2.75,3.65,F,F+0.86,7.6,8.2,M.wood);  box(dormIn,2.75,3.65,F+0.86,F+0.9,7.58,8.22,counter);  // längs fönsterväggen
+  box(dormIn,2.15,2.75,F,F+1.85,7.55,8.2,M.white);                                                      // kyl
+  // sittgrupp
+  box(dormIn,0.95,2.2,F,F+0.42,4.85,5.55,sofa); box(dormIn,0.95,2.2,F+0.42,F+0.85,4.85,5.05,sofa);        // soffa mot korridorväggen
+  box(dormIn,1.15,1.85,F+0.7,F+0.75,5.75,7.3,M.wood); [[1.2,5.8],[1.2,7.2],[1.8,5.8],[1.8,7.2]].forEach(([x,z])=>box(dormIn,x-0.03,x+0.03,F,F+0.7,z-0.03,z+0.03,M.wood,false));
+  box(dormIn,0.3,0.95,F,F+0.42,5.85,7.4,sofa); box(dormIn,0.12,0.32,F+0.42,F+0.85,5.85,7.4,sofa);        // soffa mot gaveln
+  box(dormIn,0.1,0.42,F,F+1.6,4.85,5.75,M.wood);                                                        // hylla
+  // WC: toalett och handfat mot väggen mot rum 6, inget fönster
+  box(dormIn,5.75,6.15,F,F+0.42,5.05,5.5,M.white); box(dormIn,5.95,6.15,F+0.42,F+0.8,5.05,5.5,M.white);
+  box(dormIn,5.8,6.15,F+0.78,F+0.88,7.4,7.95,M.white);
+})();
 
 /* ================= OMRÅDET ================= */
 /* Map photo (Lantmäteriet 1:3000) → metres; origin at the main building. */
