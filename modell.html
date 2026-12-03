@@ -124,12 +124,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div id="app">
   <div id="stage"></div>
   <div id="labels"></div>
-  <p class="hint">Dra för att flytta dig · högerklick eller två fingrar för att vrida · scrolla eller nyp för att zooma</p>
+  <p class="hint">Dra för att flytta dig · Uppifrån/↺↻ eller shift + dra för att vrida · scrolla eller nyp för att zooma</p>
 </div>
 <nav class="bar" id="bar" aria-label="Styr 3D-modellen">
   <div class="grp"><span class="glabel">Vy</span><div class="seg" id="vmode"><button data-v="out" aria-pressed="true">Utsida</button><button data-v="in">Insida</button></div></div>
   <div class="grp" id="floorGrp" hidden><span class="glabel">Våning</span><div class="seg" id="floors"><button data-mode="B" aria-pressed="true">Bottenvåning</button><button data-mode="M">Markvåning</button></div></div>
   <div class="grp"><span class="glabel">Visa</span><div class="seg" id="views"><button data-view="all" aria-pressed="true">Allt</button><button data-view="main">Gemenskapshuset</button><button data-view="dorm">Lägergården</button><button data-view="out">Utomhus</button></div></div>
+  <div class="grp"><span class="glabel">Vinkel</span><div class="seg" id="angle"><button data-a="tilt" aria-pressed="true">Snett</button><button data-a="top">Uppifrån</button><button data-a="l" aria-label="Vrid vänster" title="Vrid vänster">↺</button><button data-a="r" aria-label="Vrid höger" title="Vrid höger">↻</button></div></div>
   <button class="pill" id="numBtn" type="button">Dölj nummer</button>
   <button class="pill" id="resetBtn" type="button">Återställ vy</button>
 </nav>
@@ -859,6 +860,18 @@ $('#vmode').addEventListener('click',e=>{const b=e.target.closest('button'); if(
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; floor=b.dataset.mode; inside=true; if(filter!=='main') setFilter('main'); else applyMode(); });
 $('#views').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setFilter(b.dataset.view); });
 $('#numBtn').addEventListener('click',()=>{ labelsOn=!labelsOn; $('#numBtn').textContent=labelsOn?'Dölj nummer':'Visa nummer'; });
+// vinkel: snett / rakt uppifrån / vrid 45°
+(function(){ const seg=document.getElementById('angle'), btn=a=>seg.querySelector('[data-a="'+a+'"]');
+  const mark=a=>{ btn('tilt').setAttribute('aria-pressed',a==='tilt'); btn('top').setAttribute('aria-pressed',a==='top'); };
+  seg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const a=b.dataset.a;
+    const t=controls.target.clone(), off=camera.position.clone().sub(t), d=off.length();
+    let az=Math.atan2(off.x,off.z);
+    if(a==='top'){ fly(t.clone().add(new V3(Math.sin(az)*0.01,d,Math.cos(az)*0.01)),t); mark('top'); }
+    else if(a==='tilt'){ const pol=0.9; fly(t.clone().add(new V3(Math.sin(az)*Math.sin(pol)*d,Math.cos(pol)*d,Math.cos(az)*Math.sin(pol)*d)),t); mark('tilt'); }
+    else { off.applyAxisAngle(new V3(0,1,0),(a==='l'?1:-1)*Math.PI/4); fly(t.clone().add(off),t); }
+  });
+  controls.addEventListener('end',()=>{ const off=camera.position.clone().sub(controls.target); mark(off.y/off.length()>0.985?'top':'tilt'); });
+})();
 $('#resetBtn').addEventListener('click',()=>{ inside=false; floor='B'; setFilter('main'); });
 const inFrame = window.self!==window.top;
 if(inFrame){document.querySelector('.hint').style.display='none';}
