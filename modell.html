@@ -427,15 +427,18 @@ box(dormIn,0,20.5,0,0.4,0,8.3,MAT.plinth);
 const DW=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.mint,0.18,0.09);
 const DI=(axis,f,a,b,ops)=>W(dormIn,axis,f,a,b,0.4,3.0,ops,MAT.int,0.1);
 const win=(c,w)=>[c-w/2,c+w/2,'w',1.3,2.5];
-DW('x',0,0,20.5,[1.55,4.65,7.75,10.85,13.95].map(c=>win(c,1.2)).concat([[15.9,16.6,'w',1.8,2.5],win(18.8,1.2)]));
+DW('x',0,0,20.5,[1.55,4.65,7.75,10.85,13.95].map(c=>win(c,1.2)).concat([win(18.8,1.2)]));   // städskrubben (33) utan fönster
 DW('x',8.3,0,15.5,[[0.8,2.0,'w',1.3,2.5],[2.4,3.6,'w',1.3,2.5],win(7.75,1.2),win(10.85,1.2),win(13.95,1.2)]);
-DW('x',8.3,17.0,20.5,[win(18.8,1.2)]);
 // indraget entréparti vid andra dörren: 1,5 m brett, 1 m in, klätt i trä, taket går över som vanligt
+// indraget parti 1 m in från dörren till gaveln: öppet under tak, plattor på marken
 W(dormIn,'x',7.3,15.5,17.0,0.4,3.0,[[15.8,16.7,'d',0.4,2.5]],MAT.wood,0.18,0.09);
-W(dormIn,'z',15.5,7.3,8.3,0.4,3.0,[],MAT.wood,0.18,0.09); W(dormIn,'z',17.0,7.3,8.3,0.4,3.0,[],MAT.wood,0.18,0.09);
-box(dormIn,15.5,17.0,0.38,0.42,7.39,8.3,MAT.deck); box(dormIn,15.59,16.91,2.92,3.0,7.39,8.3,MAT.wood);
+W(dormIn,'x',7.3,17.0,20.5,0.4,3.0,[win(18.1,1.0)],MAT.mint,0.18,0.09);
+W(dormIn,'z',15.5,7.3,8.3,0.4,3.0,[],MAT.wood,0.18,0.09);
+box(dormIn,15.59,20.6,0.38,0.43,7.39,8.32,MAT.stone);                                 // plattor
+for(let x=16.1;x<20.6;x+=0.5) box(dormIn,x-0.01,x+0.01,0.43,0.432,7.39,8.32,MAT.slab,false);
+box(dormIn,15.59,20.5,2.92,3.0,7.39,8.3,MAT.wood);                                      // tak undertill
 DW('z',0,0,8.3,[[3.7,4.6,'d',0.8,2.85]]);
-DW('z',20.5,0,8.3,[]);
+DW('z',20.5,0,7.3,[]);
 DI('x',3.55,0,15.5,[0,3.1,6.2,9.3,12.4].map(x=>[x+2.0,x+2.8,'o',0.4,2.5]));
 DI('x',4.75,0,15.5,[[1.6,3.0,'o',0.4,2.5],[4.6,5.4,'o',0.4,2.5],[6.5,7.3,'o',0.4,2.5],[9.6,10.4,'o',0.4,2.5],[12.7,13.5,'o',0.4,2.5]]);
 [3.1,6.2,9.3,12.4].forEach(x=>DI('z',x,0,3.55,[]));
@@ -513,23 +516,31 @@ const ROOMS_D = [
   {n:'Kök',x0:0,x1:4.3,z0:4.75,z1:8.3,t:'hall'},{n:'WC',x0:4.3,x1:6.2,z0:4.75,z1:8.3,t:'wet'},
   {n:'Rum 6',x0:6.2,x1:9.3,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 7',x0:9.3,x1:12.4,z0:4.75,z1:8.3,t:'bed'},{n:'Rum 8',x0:12.4,x1:15.5,z0:4.75,z1:8.3,t:'bed'},
   {n:'Korridor',x0:0,x1:15.5,z0:3.55,z1:4.75,t:'serv',small:1},
-  {n:'Bad',x0:15.5,x1:17,z0:0,z1:3.55,t:'wet'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:0,z1:3.55,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:3.55,z1:4.15,t:'wet',small:1},
+  {n:'Städskrubb',x0:15.5,x1:17,z0:0,z1:3.55,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:0,z1:3.55,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:3.55,z1:4.15,t:'wet',small:1},
   {n:'Hall',x0:15.5,x1:17.9,z0:3.55,z1:4.75,t:'serv',small:1},
-  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:8.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:8.3,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
+  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:7.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:7.3,t:'wet'},{n:'',x0:17.9,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
   {n:'Altan',x0:-4,x1:0,z0:-0.85,z1:9.15,t:'deck',noFloor:1}
 ];
 roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
 // gavelns tvättrum (rum 34 och 36): 4 toaletter i rad mitt mot gaveln (2 på var sida om mellanväggen),
-// 2 duschrum på var sida om dem och 2 handfat mitt emot duscharna i varje halva
-(function(){ const F=0.4, D0=19.0;
-  const cell=(z0,z1,toilet)=>{ DI('z',D0,z0,z1,[[z0+0.15,z1-0.15,'d',F,2.4]]);
-    if(toilet){ box(dormIn,20.0,20.4,F,F+0.42,(z0+z1)/2-0.2,(z0+z1)/2+0.2,MAT.white); box(dormIn,20.25,20.4,F+0.42,F+0.8,(z0+z1)/2-0.2,(z0+z1)/2+0.2,MAT.white); }
-    else { box(dormIn,D0+0.1,20.4,F,F+0.05,z0+0.08,z1-0.08,MAT.slab,false); box(dormIn,20.3,20.36,F+1.9,F+2.0,(z0+z1)/2-0.05,(z0+z1)/2+0.05,MAT.metal,false); } };
-  // 34: z 0..4.15  ·  36: z 4.15..8.3
-  [[0,1.05,0],[1.05,2.1,0],[2.1,3.12,1],[3.12,4.15,1],[4.15,5.18,1],[5.18,6.2,1],[6.2,7.25,0],[7.25,8.3,0]].forEach(([a,b,t])=>{
-    cell(a,b,t); if(b<8.29&&b!==4.15) DI('x',b,D0,20.5,[]); });
+// öppna duschplatser (2 st) på var sida med draperi emellan, handfat mitt emot duscharna
+(function(){ const F=0.4, D0=19.0, curtain=mat(0xe8ece6,{roughness:1,side:THREE.DoubleSide});
+  const toilet=(z0,z1)=>{ DI('z',D0,z0,z1,[[z0+0.15,z1-0.15,'d',F,2.4]]); const c=(z0+z1)/2;
+    box(dormIn,20.0,20.4,F,F+0.42,c-0.2,c+0.2,MAT.white); box(dormIn,20.25,20.4,F+0.42,F+0.8,c-0.2,c+0.2,MAT.white); };
+  [[2.1,3.12],[3.12,4.15],[4.15,5.18],[5.18,6.2]].forEach(([a,b])=>toilet(a,b));
+  [3.12,5.18].forEach(z=>DI('x',z,D0,20.5,[])); DI('x',2.1,D0,20.5,[]); DI('x',6.2,D0,20.5,[]);
+  const shower=(x0,x1,z0,z1)=>{ box(dormIn,x0+0.05,x1-0.05,F,F+0.05,z0+0.05,z1-0.05,MAT.slab,false);
+    const cx=(x0+x1)/2, cz=(z0+z1)/2; box(dormIn,20.36,20.41,F+1.9,F+2.0,cz-0.05,cz+0.05,MAT.metal,false); };
+  // 34: två duschar längs gaveln, draperi emellan och framför
+  shower(D0,20.5,0.05,1.05); shower(D0,20.5,1.05,2.05);
+  box(dormIn,D0,20.45,F+0.3,F+2.1,1.04,1.06,curtain,false); box(dormIn,D0,20.45,F+2.1,F+2.13,1.03,1.07,MAT.metal,false);
+  box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,0.1,0.75,curtain,false); box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,1.35,2.0,curtain,false);
+  // 36: två duschar (mindre utrymme efter indraget), draperi emellan
+  box(dormIn,D0,20.5,F,F+0.05,6.25,7.2,MAT.slab,false);
+  box(dormIn,19.74,19.76,F+0.3,F+2.1,6.25,7.2,curtain,false); box(dormIn,19.73,19.77,F+2.1,F+2.13,6.25,7.2,MAT.metal,false);
+  [19.37,20.12].forEach(x=>box(dormIn,x-0.05,x+0.05,F+1.9,F+2.0,7.1,7.16,MAT.metal,false));
   // handfat mot väggen mitt emot duscharna
-  [0.55,1.6,6.7,7.75].forEach(z=>{ box(dormIn,17.1,17.55,F+0.78,F+0.9,z-0.28,z+0.28,MAT.white); box(dormIn,17.06,17.1,F+1.15,F+1.85,z-0.25,z+0.25,MAT.glass,false); });
+  [[0.55,0.28],[1.6,0.28],[6.45,0.23],[7.0,0.23]].forEach(([z,w])=>{ box(dormIn,17.1,17.55,F+0.78,F+0.9,z-w,z+w,MAT.white); box(dormIn,17.06,17.1,F+1.15,F+1.85,z-w+0.03,z+w-0.03,MAT.glass,false); });
 })();
 // lägergårdens kök (efter Suuuz skiss): bänk med diskho mot WC-väggen, bänk längs fönsterväggen som slutar med kyl,
 // soffa mot korridorväggen, bord + soffa mot gaveln, hylla vid gaveln
