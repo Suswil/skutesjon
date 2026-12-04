@@ -921,13 +921,13 @@ video{max-width:100%}
     </div>
     <div class="mail-right">
       <div class="draft" aria-label="Mejlutkast">
-        <dl class="draft-head"><dt>Till</dt><dd>greetskutesjon@gmail.com</dd><dt>Ämne</dt><dd id="draftSubj">Förfrågan – hyra Skutesjön</dd></dl>
+        <dl class="draft-head"><dt>Till</dt><dd>kontakt@skutesjon.se</dd><dt>Ämne</dt><dd id="draftSubj">Förfrågan – hyra Skutesjön</dd></dl>
         <pre id="draftBody"></pre>
         <div class="draft-foot"><span class="draft-status" id="draftStatus" role="status" aria-live="polite"></span><button class="btn-line" id="copyDraft" type="button">Kopiera texten</button></div>
       </div>
       <div class="mail-actions">
-        <a class="mail-cta" id="mailBtn" href="mailto:greetskutesjon@gmail.com">Mejla Skutesjön <span aria-hidden="true">→</span></a>
-        <span class="addr"><span class="addr-txt" id="addrTxt">greetskutesjon@gmail.com</span><button class="btn-line light" id="copyAddr" type="button">Kopiera adress</button></span>
+        <a class="mail-cta" id="mailBtn" href="mailto:kontakt@skutesjon.se">Mejla Skutesjön <span aria-hidden="true">→</span></a>
+        <span class="addr"><span class="addr-txt" id="addrTxt">kontakt@skutesjon.se</span><button class="btn-line light" id="copyAddr" type="button">Kopiera adress</button></span>
       </div>
       <p class="mail-help">Öppnas inget mejlprogram? Kopiera texten och klistra in den i ett nytt mejl.</p>
     </div>
@@ -964,7 +964,7 @@ video{max-width:100%}
         <dt>Adress</dt><dd>Skutesjövägen 27, 511 92 Örby</dd>
         <dt>Med bil</dt><dd>Parkering finns vid infarten. Sista biten är grusväg.</dd>
         <dt>Kollektivt</dt><dd>Närmaste station och busshållplats är Kinna. Vi hjälper till att samordna hämtning för grupper.</dd>
-        <dt>Kontakt</dt><dd><a href="mailto:greetskutesjon@gmail.com">greetskutesjon@gmail.com</a></dd>
+        <dt>Kontakt</dt><dd><a href="mailto:kontakt@skutesjon.se">kontakt@skutesjon.se</a></dd>
       </dl>
     </div>
     <div class="map" id="map">
@@ -1012,7 +1012,7 @@ video{max-width:100%}
       <p style="margin-top:6px;max-width:34rem">En organisation med intentionen att inspirera till medkänsla och kärlek.</p>
     </div>
     <ul>
-      <li><a href="mailto:greetskutesjon@gmail.com">greetskutesjon@gmail.com</a></li>
+      <li><a href="mailto:kontakt@skutesjon.se">kontakt@skutesjon.se</a></li>
       <li><a href="#hitta">Hitta hit</a></li>
       <li><a href="#boka">Kontakt</a></li>
     </ul>
@@ -1027,7 +1027,7 @@ video{max-width:100%}
 
   // Kontakt: tre frågor + frågor & svar → mejlutkast
   (function(){
-    var ADDR = 'greetskutesjon@gmail.com';
+    var ADDR = 'kontakt@skutesjon.se';
     var root = document.documentElement;
     var en = function(){ return root.lang === 'en'; };
     var sel = {type:[],size:null,len:null}; var own = document.getElementById('qOwn'), ownWrap = document.getElementById('qOwnWrap');
@@ -1152,7 +1152,7 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.mat
 <script>
 (function(){var f=document.getElementById('newsletterForm');if(!f)return;
 f.addEventListener('submit',function(ev){ev.preventDefault();var e=document.getElementById('nl-email');var v=e.value.trim();if(!v||v.indexOf('@')<0){e.focus();return;}
-window.location.href='mailto:greetskutesjon@gmail.com?subject='+encodeURIComponent('Anmälan till nyhetsbrev')+'&body='+encodeURIComponent('Jag vill prenumerera på Skutesjöns nyhetsbrev.\nE-post: '+v);
+window.location.href='mailto:kontakt@skutesjon.se?subject='+encodeURIComponent('Anmälan till nyhetsbrev')+'&body='+encodeURIComponent('Jag vill prenumerera på Skutesjöns nyhetsbrev.\nE-post: '+v);
 document.getElementById('nl-toast').hidden=false;});
 })();
 </script>
@@ -1177,7 +1177,7 @@ setTimeout(trigger,20000);
 window.addEventListener('scroll',function(){if(window.scrollY>document.documentElement.scrollHeight*0.45)trigger();},{passive:true});
 var f=document.getElementById('newsletterFormPop');
 f.addEventListener('submit',function(ev){ev.preventDefault();var e=document.getElementById('nl-email-pop');var v=e.value.trim();if(!v||v.indexOf('@')<0){e.focus();return;}
-window.location.href='mailto:greetskutesjon@gmail.com?subject='+encodeURIComponent('Anmälan till nyhetsbrev')+'&body='+encodeURIComponent('Jag vill prenumerera på Skutesjöns nyhetsbrev.\nE-post: '+v);
+window.location.href='mailto:kontakt@skutesjon.se?subject='+encodeURIComponent('Anmälan till nyhetsbrev')+'&body='+encodeURIComponent('Jag vill prenumerera på Skutesjöns nyhetsbrev.\nE-post: '+v);
 document.getElementById('nl-toast-pop').hidden=false;try{localStorage.setItem(KEY,'joined');}catch(x){}setTimeout(close,2500);});
 })();
 </script>
