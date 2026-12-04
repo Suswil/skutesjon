@@ -942,7 +942,7 @@ dormIn.traverse(o=>{ if(o.isMesh && o.material===MAT.trim && o.geometry.paramete
 WALLS.forEach(w=>{ w.oy=w.m.position.y; w.h=w.m.geometry.parameters.height; });
 function setWalls(low){ WALLS.forEach(w=>{ const m=w.m, ya=w.oy-w.h/2, yb=w.oy+w.h/2, cut=w.base+1.0;
   if(!low){ m.scale.y=1; m.position.y=w.oy; m.visible=true; return; }
-  if(ya>=cut-0.001){ m.visible=false; return; }
+  if(ya>=cut-0.001 || m.material===MAT.door){ m.visible=false; return; }   // dörrblad visas som öppningar
   const top=Math.min(yb,cut); m.visible=true; m.scale.y=(top-ya)/w.h; m.position.y=(ya+top)/2; }); }
 function applyMode(){ setMode(inside?floor:'ext'); setWalls(inside&&lowWalls);
   document.querySelectorAll('#vmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(inside?(lowWalls?'low':'in'):'out')));
