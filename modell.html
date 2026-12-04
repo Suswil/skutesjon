@@ -287,31 +287,31 @@ function addLabel(text,sub,parent,x,y,z,tag,kind,room,ry){
 /* ================= HUVUDBYGGNAD ================= */
 /* Local coords: origin = NW corner of the two-storey block, x → east, z → south, metres. */
 const ROOMS_B = [
-  {n:'Samlingssal',x0:0,x1:11.3,z0:4.2,z1:10.5,t:'hall'},
-  {n:'Sammanträdesrum',x0:0,x1:4.5,z0:0,z1:4.2,t:'hall'},
-  {n:'Kapprum',x0:4.5,x1:6.6,z0:0,z1:4.2,t:'serv'},
+  {n:'Yogasal',x0:0,x1:11.3,z0:4.2,z1:10.5,t:'hall'},
+  {n:'Sovrum',x0:0,x1:4.5,z0:0,z1:4.2,t:'hall'},
+  {n:'Hall',x0:4.5,x1:6.6,z0:0,z1:4.2,t:'serv'},
   {n:'Arkiv',x0:6.6,x1:7.8,z0:1.5,z1:2.8,t:'serv',small:1},
   {n:'Förråd',x0:6.6,x1:7.8,z0:2.8,z1:4.2,t:'serv',small:1},
-  {n:'Expedition',x0:7.8,x1:11.3,z0:0,z1:4.2,t:'hall'},
+  {n:'Sovrum',x0:7.8,x1:11.3,z0:0,z1:4.2,t:'hall'},
   {n:'Kök',x0:-12,x1:-7.3,z0:1.6,z1:4.2,t:'wet'},
   {n:'Kök · bänk & kyl',x0:-12,x1:-7.3,z0:4.2,z1:8.2,t:'wet'},
-  {n:'Lilla samlingssalen',x0:-7.3,x1:0,z0:1.6,z1:8.2,t:'hall'},
+  {n:'Vardagsrum',x0:-7.3,x1:0,z0:1.6,z1:8.2,t:'hall'},
   {n:'Solaltan',x0:-12.3,x1:0,z0:8.2,z1:10.5,t:'deck',noFloor:1}
 ];
 const ROOMS_M = [
-  {n:'Bastu · dam',x0:0,x1:3.6,z0:0,z1:2.05,t:'wood'},
-  {n:'Dusch · dam',x0:3.6,x1:7.35,z0:0,z1:2.05,t:'wet'},
-  {n:'Omklädning · dam',x0:3.6,x1:7.35,z0:2.05,z1:9.3,t:'wet'},
-  {n:'Motionsrum',x0:7.35,x1:11.3,z0:0,z1:9.3,t:'hall'},
-  {n:'Sluss / entré',x0:3.6,x1:11.3,z0:9.3,z1:10.5,t:'serv'},
+  {n:'Bastu · liten',x0:0,x1:3.6,z0:0,z1:2.05,t:'wood'},
+  {n:'Förråd',x0:3.6,x1:7.35,z0:0,z1:2.05,t:'serv'},
+  {n:'Förråd',x0:3.6,x1:7.35,z0:2.05,z1:9.3,t:'serv'},
+  {n:'Allrum & sovrum',x0:7.35,x1:11.3,z0:0,z1:9.3,t:'hall'},
+  {n:'Entré',x0:3.6,x1:11.3,z0:9.3,z1:10.5,t:'serv'},
   {n:'Korridor',x0:0,x1:3.6,z0:2.05,z1:9.0,t:'serv'},
   {n:'El-central',x0:0,x1:1.3,z0:9.0,z1:10.5,t:'serv',small:1},
-  {n:'Redskap',x0:-12,x1:-10.1,z0:1.6,z1:4.2,t:'serv'},
+  {n:'Förråd',x0:-12,x1:-10.1,z0:1.6,z1:4.2,t:'serv'},
   {n:'Pannrum',x0:-12,x1:-7.9,z0:4.2,z1:8.2,t:'serv'},
-  {n:'Duschar · herr',x0:-10.1,x1:-4.3,z0:1.6,z1:4.3,t:'wet'},
-  {n:'Bastu · herr',x0:-7.9,x1:-4.3,z0:4.3,z1:7.2,t:'wood'},
+  {n:'Duschar',x0:-10.1,x1:-4.3,z0:1.6,z1:4.3,t:'wet'},
+  {n:'Bastu · vedeldad',x0:-7.9,x1:-4.3,z0:4.3,z1:7.2,t:'wood'},
   {n:'Förbad',x0:-7.9,x1:0,z0:7.2,z1:8.2,t:'wet',small:1},
-  {n:'Omklädning · herr',x0:-4.3,x1:0,z0:1.6,z1:7.2,t:'wet'},
+  {n:'Omklädningsrum',x0:-4.3,x1:0,z0:1.6,z1:7.2,t:'wet'},
   {n:'Pelargång under altanen',x0:-12,x1:0,z0:8.2,z1:10.5,t:'out',noFloor:1}
 ];
 
