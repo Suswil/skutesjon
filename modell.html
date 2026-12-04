@@ -668,7 +668,7 @@ const openPoly = flatShape([[-4,29],[6,24],[18,26],[22,33],[16,41],[4,44],[-6,39
 const channel = ribbon([[22,26],[16,34],[8,46],[-2,62],[-10,82],[-16,104],[-22,126],[-26,146]],4.5,0.075,WATER2);
 
 // Träbron där vägen korsar ån (flyttad 2026-12-03 efter Suuuz skiss)
-const BRIDGE=[40.4,0.75,Math.atan2(-0.235,0.972)];   // mitt på ån, rakt över
+const BRIDGE=[40.54,1.64,0.3];   // i linje med grusvägen från gemenskapshuset, lika bred som vägen
 (function bridge(){
   const g=new THREE.Group(); g.position.set(BRIDGE[0],0,BRIDGE[1]); g.rotation.y=BRIDGE[2]; scene.add(g);
   box(g,-4.6,4.6,0.4,0.56,-1.6,1.6,MAT.wood);
@@ -696,7 +696,7 @@ function flatPoly(pts,y,m){ const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.
   const me=new THREE.Mesh(geo,m); me.position.y=y; me.receiveShadow=true; scene.add(me); }
 const GRAVEL2=tmat(gravelTex,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide});
 // grusväg från bron upp förbi lägergården till fotbollsplanen
-const road2 = ribbon([[44.9,1.8],[47.6,-1.6],[50.5,-7.6],[55.5,-14.3],[64.1,-23.4],[76,-31.8],[90,-43.6],[101.7,-57.3],[105.2,-70.2],[102.2,-82.4],[100.5,-99.6],[105.1,-126.1],[108,-146],[116,-158]],4.5,0.055,GRAVEL2);
+const road2 = ribbon([[44.2,0.5],[47.6,-1.6],[50.5,-7.6],[55.5,-14.3],[64.1,-23.4],[76,-31.8],[90,-43.6],[101.7,-57.3],[105.2,-70.2],[102.2,-82.4],[100.5,-99.6],[105.1,-126.1],[108,-146],[116,-158]],4.5,0.055,GRAVEL2);
 // grusparkering längs vägen och längre bort innan fotbollsplanen
 flatPoly([[88.9,-53.8],[96.6,-68.7],[104,-69.8],[97.5,-51]],0.05,GRAVEL2);
 flatPoly([[95.5,-136],[107.1,-133.3],[100.6,-114.1],[94.8,-127]],0.05,GRAVEL2);
