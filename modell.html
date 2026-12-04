@@ -64,6 +64,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);overflow:hi
 .bar [hidden]{display:none!important}
 .bar #views button{border-bottom:0!important;border-right:1px solid var(--line)!important}.bar #views button:last-child{border-right:0!important}
 @media (max-width:1440px){.bar .glabel{display:none}}
+@media (max-width:820px),(pointer:coarse){.bar .desk-only{display:none}}
 @media (max-width:640px){.bar{gap:8px 10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}.bar .glabel{display:none}
   .bar .seg button,.bar .pill{padding:9px 11px;font-size:12.5px}}
 
@@ -131,8 +132,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   <div class="grp"><span class="glabel">Vy</span><div class="seg" id="vmode"><button data-v="out" aria-pressed="true">Utsida</button><button data-v="in">Insida</button><button data-v="low">Låga väggar</button></div></div>
   <div class="grp" id="floorGrp" hidden><span class="glabel">Våning</span><div class="seg" id="floors"><button data-mode="B" aria-pressed="true">Bottenvåning</button><button data-mode="M">Markvåning</button></div></div>
   <div class="grp"><span class="glabel">Visa</span><div class="seg" id="views"><button data-view="all" aria-pressed="true">Allt</button><button data-view="main">Gemenskapshuset</button><button data-view="dorm">Lägergården</button><button data-view="out">Utomhus</button></div></div>
-  <div class="grp"><span class="glabel">Vinkel</span><div class="seg" id="angle"><button data-a="tilt" aria-pressed="true">Snett</button><button data-a="top">Uppifrån</button><button data-a="l" aria-label="Vrid vänster" title="Vrid vänster">↺</button><button data-a="r" aria-label="Vrid höger" title="Vrid höger">↻</button></div></div>
-  <div class="grp"><span class="glabel">Flytta</span><div class="seg" id="move"><button data-m="l" aria-label="Flytta vänster" title="Flytta vänster">←</button><button data-m="f" aria-label="Flytta framåt" title="Flytta framåt">↑</button><button data-m="b" aria-label="Flytta bakåt" title="Flytta bakåt">↓</button><button data-m="r" aria-label="Flytta höger" title="Flytta höger">→</button></div></div>
+  <div class="grp desk-only"><span class="glabel">Vinkel</span><div class="seg" id="angle"><button data-a="tilt" aria-pressed="true">Snett</button><button data-a="top">Uppifrån</button><button data-a="l" aria-label="Vrid vänster" title="Vrid vänster">↺</button><button data-a="r" aria-label="Vrid höger" title="Vrid höger">↻</button></div></div>
+  <div class="grp desk-only"><span class="glabel">Flytta</span><div class="seg" id="move"><button data-m="l" aria-label="Flytta vänster" title="Flytta vänster">←</button><button data-m="f" aria-label="Flytta framåt" title="Flytta framåt">↑</button><button data-m="b" aria-label="Flytta bakåt" title="Flytta bakåt">↓</button><button data-m="r" aria-label="Flytta höger" title="Flytta höger">→</button></div></div>
   <button class="pill" id="numBtn" type="button">Dölj nummer</button>
   <button class="pill" id="resetBtn" type="button">Återställ vy</button>
 </nav>
