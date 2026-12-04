@@ -692,19 +692,20 @@ const BRIDGE=[40.54,1.64,0.3];   // i linje med grusvägen från gemenskapshuset
   box(g,-0.12,0.12,-0.5,0.4,-1.5,-1.25,MAT.wood,false); box(g,-0.12,0.12,-0.5,0.4,1.25,1.5,MAT.wood,false);
 })();
 
-// football pitch
+// campingytan (f.d. fotbollsplan): bara inramad med låga stolpar och rep
 const pitch=new THREE.Group(); const [fx,fz]=P(911,398); pitch.position.set(fx,0,fz); pitch.rotation.y=0.27; scene.add(pitch);
-box(pitch,-30,30,0,0.08,-52,52,tmat(pitchTex),false);
-const line=mat(0xf4f4ef);
-[[-27.5,27.5,-50,-49.85],[-27.5,27.5,49.85,50],[-27.5,27.5,-0.07,0.07]].forEach(r=>box(pitch,r[0],r[1],0.08,0.1,r[2],r[3],line,false));
-[[-27.5,-27.35],[27.35,27.5]].forEach(r=>box(pitch,r[0],r[1],0.08,0.1,-50,50,line,false));
+box(pitch,-30,30,0,0.05,-52,52,mat(0x8fae6a,{roughness:1}),false);
+{ const rope=mat(0xd9cfb8); [[-30,30,-52.03,-51.97],[-30,30,51.97,52.03]].forEach(r=>box(pitch,r[0],r[1],0.55,0.6,r[2],r[3],rope,false));
+  [[-30.03,-29.97],[29.97,30.03]].forEach(r=>box(pitch,r[0],r[1],0.55,0.6,-52,52,rope,false));
+  for(let x=-30;x<=30;x+=6) [-52,52].forEach(z=>box(pitch,x-0.06,x+0.06,0,0.7,z-0.06,z+0.06,MAT.wood,false));
+  for(let z=-52;z<=52;z+=6.5) [-30,30].forEach(x=>box(pitch,x-0.06,x+0.06,0,0.7,z-0.06,z+0.06,MAT.wood,false)); }
 
 // small outbuildings
 const BROWN=tmat(boards('#5b4130',1,6));
 function shed(x,z,w,d,r,m){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=r||0; scene.add(g);
   box(g,-w/2,w/2,0,2.4,-d/2,d/2,m||MAT.red); box(g,-w/2-0.3,w/2+0.3,2.4,2.6,-d/2-0.3,d/2+0.3,MAT.roof); }
 shed(-21,2.5,3.5,4.5,0.3,BROWN);   // garaget – bruna väggar
- shed(...P(955,870),4,4,0);   // boden vid ån (P(843,940)) borttagen 2026-12-03
+ /* röda boden vid utekaféet borttagen 2026-12-04 */   // boden vid ån (P(843,940)) borttagen 2026-12-03
 
 /* ===== Efter Suuuz skiss 2026-12-03: väg, parkering, scen, utekafé, bollbana, tipi ===== */
 function flatPoly(pts,y,m){ const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z))); const geo=new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI/2);
@@ -720,9 +721,10 @@ flatPoly([[104.9,-117],[107.5,-122.2],[120.1,-104.7],[112.7,-100.2]],0.05,GRAVEL
 const GROVE=[[96,-147],[99,-151],[94,-152],[101,-145.5],[97.5,-156],[103,-154],[92,-148.5],[100,-159]];
 // scenen – ungefär en fjärdedel av lägergården, öppen mot utekaféet
 (function stage(){ const g=new THREE.Group(); g.position.set(79,0,-15); g.rotation.y=0.15; scene.add(g);
-  box(g,-3.5,3.5,0,0.8,-3,3,MAT.deck); box(g,-3.5,-3.3,0.8,4.2,-3,3,MAT.wood); box(g,-3.5,3.5,0.8,4.2,-3,-2.8,MAT.wood); box(g,-3.5,3.5,0.8,4.2,2.8,3,MAT.wood);
-  box(g,-3.8,3.9,4.2,4.4,-3.3,3.3,MAT.roof);
-  for(let i=0;i<3;i++) box(g,3.5+i*0.35,3.85+i*0.35,0,0.8-(i+1)*0.2,-1,1,MAT.deck);
+  // bredare än djup: 10 m bred (mot publiken), 5,5 m djup
+  box(g,-2.75,2.75,0,0.8,-5,5,MAT.deck); box(g,-2.75,-2.55,0.8,4.2,-5,5,MAT.wood); box(g,-2.75,2.75,0.8,4.2,-5,-4.8,MAT.wood); box(g,-2.75,2.75,0.8,4.2,4.8,5,MAT.wood);
+  box(g,-3.05,3.15,4.2,4.4,-5.3,5.3,MAT.roof);
+  for(let i=0;i<3;i++) box(g,2.75+i*0.35,3.1+i*0.35,0,0.8-(i+1)*0.2,-1.5,1.5,MAT.deck);
 })();
 // utekafé: boden som kiosk, stor altan och ett tak med bord under
 (function cafe(){ const g=new THREE.Group(); g.position.set(131,0,-15); g.rotation.y=-Math.PI/4; scene.add(g);
@@ -753,16 +755,12 @@ const SITE_CLEAR=[[79,-15,9],[131,-15,13],[146.8,-1.2,16],[145.5,26.8,12],[100,-
 
 // site labels
 addLabel('Skutesjön','',scene,...(()=>{const p=P(560,1300);return [p[0],1,p[1]]})(),'site','site');
-addLabel('Vassen','',scene,...(()=>{const p=P(900,1130);return [p[0],1,p[1]]})(),'site','site');
 addLabel('Bryggan','',scene,7.4,1.5,28,'site','site');
 addLabel('Bron','',scene,BRIDGE[0],2,BRIDGE[1],'site','site');
-addLabel('Kilen','',scene,...(()=>{const p=P(930,860);return [p[0],1,p[1]]})(),'site','site');
-addLabel('Fotbollsplan','',scene,fx,1,fz,'site','site');
+addLabel('Camping','',scene,fx,1,fz,'site','site');
 addLabel('Scen','',scene,79,5,-15,'site','site');
 addLabel('Utekafé','',scene,131,4,-15,'site','site');
-addLabel('Bollbana','',scene,146.8,1,-1.2,'site','site');
 addLabel('Tipi','',scene,145.5,7,26.8,'site','site');
-addLabel('Parkering','',scene,98,1,-60,'site','site');
 addLabel('Ån','',scene,...(()=>{const p=P(770,700);return [p[0]+6,1,p[1]]})(),'site','site');
 addLabel('Gemenskapshuset','2 våningar · ≈ 400 m²',mainOuter,0,9.5,0,'bldg','bldg');
 addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,6.6,0,'bldg','bldg');
@@ -925,10 +923,7 @@ addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,6.6,0,'bldg'
     [[-.5,1],[.5,-1]].forEach(([x,d])=>{ const o=new THREE.Mesh(new THREE.BoxGeometry(.05,.04,2.4),MAT.wood); o.position.set(x*.9,.45,-.3); o.rotation.y=d*.12; B.add(o); });
     box(mainIn,-3.62,-3.58,0.4,1.0,33.5,33.58,MAT.metal,false); // knap på bryggan
   })();
-  // Fotbollsmål
-  [-50,50].forEach(zz=>{ const s=Math.sign(zz); const W=MAT.frame;
-    [-3.66,3.66].forEach(x=>{ box(pitch,x-.06,x+.06,.08,2.52,zz-.06,zz+.06,W); box(pitch,x-.03,x+.03,.08,.14,zz,zz+s*1.6,W,false); box(pitch,x-.03,x+.03,.08,2.52,zz+s*1.6-.03,zz+s*1.6+.03,W,false); });
-    box(pitch,-3.72,3.72,2.46,2.58,zz-.06,zz+.06,W); });
+  // (fotbollsmålen borttagna – ytan är camping)
 })();
 
 // omgivningsreflex: dämpad på matta ytor, full på vatten, glas och solpaneler
