@@ -10,7 +10,7 @@ header('Cache-Control: public, max-age=300');
 $cfgFile = __DIR__ . '/config.php';
 if (!is_file($cfgFile)) { http_response_code(503); echo json_encode(['error' => 'not_configured']); exit; }
 $cfg = require $cfgFile;
-$pageId = $cfg['FB_PAGE_ID'] ?? ''; $token = $cfg['FB_PAGE_TOKEN'] ?? ''; $ver = $cfg['FB_GRAPH_VERSION'] ?? 'v23.0';
+$pageId = $cfg['FB_PAGE_ID'] ?? ''; $token = $cfg['FB_PAGE_TOKEN'] ?? ''; $ver = $cfg['FB_GRAPH_VERSION'] ?? 'v26.0';
 if (!$pageId || !$token) { http_response_code(503); echo json_encode(['error' => 'not_configured']); exit; }
 
 $cache = sys_get_temp_dir() . '/skutesjon-fb-events.json';

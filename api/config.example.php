@@ -4,5 +4,5 @@
 return [
   'FB_PAGE_ID'       => '',        // Skutesjöns Facebooksidas ID
   'FB_PAGE_TOKEN'    => '',        // långlivad sidtoken (Page access token)
-  'FB_GRAPH_VERSION' => 'v23.0',
+  'FB_GRAPH_VERSION' => 'v26.0',
 ];
