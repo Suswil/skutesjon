@@ -347,13 +347,18 @@ I('z',-7.9,4.2,8.2,[]);
 I('x',4.3,-7.9,-4.3,[[-6.9,-6.1,'o']]);
 I('z',-4.3,1.6,8.2,[[2.6,3.6,'o']]);
 // fittings: sauna benches + changing bench
-box(gM,-7.8,-6.9,0,0.9,4.4,8.1,MAT.wood); box(gM,-6.9,-6.2,0,0.45,4.4,8.1,MAT.wood);
+box(gM,-7.8,-6.9,0,0.9,5.4,8.1,MAT.wood); box(gM,-6.9,-6.2,0,0.45,5.4,8.1,MAT.wood);   // lavar längs gaveln
+box(gM,-4.9,-4.4,0,0.9,4.5,7.5,MAT.wood);                                              // lave längs väggen mot spat
+box(gM,-6.2,-4.4,0,0.9,7.5,8.1,MAT.wood);                                              // lave längs ytterväggen
+{ const kam=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.38,0.95,12),mat(0x2b2b2b,{roughness:.6})); kam.position.set(-7.4,0.48,4.8); kam.castShadow=true; gM.add(kam);
+  box(gM,-7.45,-7.35,0.95,2.8,4.75,4.85,MAT.metal,false); box(gM,-7.75,-7.05,0,0.04,4.45,5.15,MAT.stone,false); }   // vedeldad kamin
 box(gM,0.1,1.0,0,0.9,0.1,1.95,MAT.wood); box(gM,1.0,1.6,0,0.45,0.1,1.95,MAT.wood);
+box(gM,1.0,3.5,0,0.9,0.1,0.65,MAT.wood);   // lave längs bakväggen i lilla bastun
 // spat (hela bredden mot korridoren) avskilt från omklädningsrummet med draperier
 { const cur=mat(0xe9e3d6,{roughness:1,side:THREE.DoubleSide}); box(gM,-4.25,-0.1,0.05,2.6,4.59,4.61,cur,false); box(gM,-4.25,-0.1,2.6,2.64,4.57,4.63,MAT.metal,false);
   for(let x=-4.0;x<-0.2;x+=0.5) box(gM,x-0.06,x+0.06,0.05,2.6,4.56,4.64,cur,false); }
 // bänkar i korridoren
-box(gM,0.15,0.55,0,0.45,6.5,8.6,MAT.wood); box(gM,3.05,3.45,0,0.45,4.2,7.2,MAT.wood);
+box(gM,0.15,0.55,0,0.45,6.5,8.6,MAT.wood); box(gM,3.05,3.45,0,0.45,4.2,7.54,MAT.wood);
 // spa: massagebänk
 box(gM,-3.5,-1.9,0.7,0.8,5.4,6.1,mat(0xefe9df)); [[-3.4,5.5],[-3.4,6.0],[-2.0,5.5],[-2.0,6.0]].forEach(([x,z])=>box(gM,x-0.03,x+0.03,0,0.7,z-0.03,z+0.03,MAT.wood,false));
 // två duschar i duschrummet mot ytterväggen
@@ -668,12 +673,12 @@ const road = ribbon([[-40,1353],[200,1362],[450,1372],[700,1302],[1000,1212],[15
   // väggar (så att man kan se in): entré, toa och tvättstuga
   const AW=(axis,f,a,b,ops)=>W(gM,axis,f,a,b,0,3.0,ops,MAT.blue,0.18,0.09), AI=(axis,f,a,b,ops)=>W(gM,axis,f,a,b,0,2.6,ops,MAT.int,0.1);
   AW('x',16.2,2.4,8.2,[[3.7,4.8,'d',0,2.2]]); AW('z',2.4,10.5,16.2,[[11.4,12.4,'w',1.1,2.2]]); AW('z',8.2,10.5,16.2,[[11.2,12.2,'w',1.1,2.2],[14.2,15.0,'w',1.5,2.2]]);
-  AI('z',5.8,10.5,16.2,[[11.3,12.1,'d',0,2.1],[13.5,14.3,'d',0,2.1]]); AI('x',12.9,5.8,8.2,[]);
+  AI('z',5.8,10.5,16.2,[[11.3,12.1,'d',0,2.1],[15.0,15.8,'d',0,2.1]]); AI('x',12.9,5.8,8.2,[]);
   // tvättstuga (bakre högra): tvättmaskin, torktumlare, bänk med ho
   box(gM,7.45,8.05,0,0.85,10.65,11.25,MAT.white); box(gM,7.45,8.05,0,0.85,11.3,11.9,MAT.white);
   box(gM,6.0,7.4,0,0.88,10.62,11.2,MAT.wood); box(gM,6.4,7.0,0.84,0.9,10.7,11.1,MAT.metal,false);
   // toa (främre högra)
-  box(gM,7.6,8.0,0,0.42,15.3,15.75,MAT.white); box(gM,7.85,8.05,0.42,0.8,15.3,15.75,MAT.white); box(gM,7.55,8.05,0.78,0.88,13.4,13.95,MAT.white);
+  box(gM,7.6,8.0,0,0.42,15.3,15.75,MAT.white); box(gM,7.85,8.05,0.42,0.8,15.3,15.75,MAT.white); box(gM,6.7,7.3,0.78,0.88,12.97,13.5,MAT.white); box(gM,6.75,7.25,1.15,1.85,12.95,12.98,MAT.glass,false);
   // entré: bänk och krokar
   box(gM,2.55,2.95,0,0.45,12.6,14.8,MAT.wood); box(gM,2.42,2.47,1.5,1.6,12.6,14.8,MAT.wood,false);
   const tri=new THREE.Shape([new THREE.Vector2(-3.1,0),new THREE.Vector2(3.1,0),new THREE.Vector2(0,1.6)]);
