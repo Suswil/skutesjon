@@ -311,7 +311,7 @@ const ROOMS_M = [
   {n:'Duschar',x0:-7.9,x1:-4.3,z0:1.6,z1:4.3,t:'wet'},
   {n:'Bastu · vedeldad',x0:-7.9,x1:-4.3,z0:4.3,z1:7.2,t:'wood'},
   {n:'Förbad',x0:-7.9,x1:0,z0:7.2,z1:8.2,t:'wet',small:1},
-  {n:'Omklädningsrum',x0:-4.3,x1:0,z0:1.6,z1:4.6,t:'wet'},{n:'',x0:-1.4,x1:0,z0:4.6,z1:7.2,t:'wet',small:1},{n:'Spa',x0:-4.3,x1:-1.4,z0:4.6,z1:7.2,t:'wood'},
+  {n:'Omklädningsrum',x0:-4.3,x1:0,z0:1.6,z1:4.6,t:'wet'},{n:'Spa',x0:-4.3,x1:0,z0:4.6,z1:7.2,t:'wood'},
   {n:'Pelargång under altanen',x0:-12,x1:0,z0:8.2,z1:10.5,t:'out',noFloor:1}
 ];
 
@@ -326,7 +326,7 @@ const yM0=-0.3, yM1=2.8;
 W(gM,'x',0,0,11.3,yM0,yM1,[[1.2,2.2,'w',2.05,2.6],[3.6,4.6,'w',2.05,2.6],[7.4,8.4,'w',2.05,2.6],[9.5,10.5,'w',2.05,2.6]],MAT.base,0.2,0.1);   // små fönster i marknivå på baksidan
 W(gM,'z',11.3,0,10.5,yM0,yM1,[[2.8,5.5,'w',1.0,2.3],[7.1,8.3,'w',1.0,2.3]],MAT.base,0.2,0.1);
 W(gM,'x',10.5,0,11.3,yM0,yM1,[[1.3,2.8,'w',1.1,2.4],[4.3,5.3,'d',0,2.2],[8.8,10.3,'w',1.1,2.4]],MAT.base,0.2,0.1);
-W(gM,'z',0,0,10.5,yM0,yM1,[[5.5,6.4,'o',0,2.1],[8.8,9.7,'d',0,2.2]],MAT.base,0.2,0);
+W(gM,'z',0,0,10.5,yM0,yM1,[[1.7,4.55,'o',0,2.7],[8.8,9.7,'d',0,2.2]],MAT.base,0.2,0);   // öppet mellan omklädningsrummet och korridoren
 W(gM,'x',1.6,-12,0,yM0,yM1,[[-10.6,-9.6,'w',2.05,2.6],[-6.4,-5.4,'w',2.05,2.6],[-2.6,-1.6,'w',2.05,2.6]],MAT.base,0.2,0.1);
 W(gM,'z',-12,1.6,8.2,yM0,yM1,[[4.8,5.8,'d',0,2.1]],MAT.base,0.2,0.1);
 W(gM,'x',8.2,-12,0,yM0,yM1,[[-10.5,-9.4,'w',1.7,2.5],[-6.6,-5.5,'w',1.7,2.5],[-4.1,-3.2,'d',0,2.2],[-2.6,-1.5,'w',1.7,2.5]],MAT.base,0.2,0.1);
@@ -341,7 +341,7 @@ I('z',1.3,9.0,10.5,[[9.3,9.9,'o']]); I('x',9.0,0,1.3,[]);
 I('z',-7.9,1.6,4.3,[[2.6,3.4,'o']]);   // väggen flyttad (förrådet större, duscharna mindre)
 I('x',4.2,-12,-7.9,[[-11.4,-10.6,'o']]);
 I('x',3.4,7.35,11.3,[[8.9,9.75,'d',0,2.1]]);   // ny vägg i 13 med dörr i mitten: sovrum norr, allrum söder
-I('x',4.6,-4.3,-1.4,[]); I('z',-1.4,4.6,7.2,[[5.4,6.2,'o']]);   // litet spa i omklädningsrummet
+I('x',7.6,2.7,3.6,[]);   // liten vägg när man kommer in i korridoren
 I('z',-7.9,4.2,8.2,[]);
 I('x',4.3,-7.9,-4.3,[[-6.9,-6.1,'o']]);
 I('z',-4.3,1.6,7.2,[[2.6,3.6,'o']]);
@@ -349,8 +349,11 @@ I('x',7.2,-7.9,-4.3,[]);
 // fittings: sauna benches + changing bench
 box(gM,-7.8,-6.9,0,0.9,4.4,7.1,MAT.wood); box(gM,-6.9,-6.2,0,0.45,4.4,7.1,MAT.wood);
 box(gM,0.1,1.0,0,0.9,0.1,1.95,MAT.wood); box(gM,1.0,1.6,0,0.45,0.1,1.95,MAT.wood);
-box(gM,-4.2,-1.6,0,0.45,4.1,4.5,MAT.wood); box(gM,-4.2,-1.6,0.45,0.5,4.06,4.5,MAT.wood);   // bänk mot spa-väggen
-box(gM,-0.48,-0.08,0,0.45,2.9,4.8,MAT.wood);                                              // bänk längs väggen mot korridoren
+// spat (hela bredden mot korridoren) avskilt från omklädningsrummet med draperier
+{ const cur=mat(0xe9e3d6,{roughness:1,side:THREE.DoubleSide}); box(gM,-4.25,-0.1,0.05,2.6,4.59,4.61,cur,false); box(gM,-4.25,-0.1,2.6,2.64,4.57,4.63,MAT.metal,false);
+  for(let x=-4.0;x<-0.2;x+=0.5) box(gM,x-0.06,x+0.06,0.05,2.6,4.56,4.64,cur,false); }
+// bänkar i korridoren
+box(gM,0.15,0.55,0,0.45,6.5,8.6,MAT.wood); box(gM,3.05,3.45,0,0.45,4.2,7.2,MAT.wood);
 // spa: massagebänk
 box(gM,-3.5,-1.9,0.7,0.8,5.4,6.1,mat(0xefe9df)); [[-3.4,5.5],[-3.4,6.0],[-2.0,5.5],[-2.0,6.0]].forEach(([x,z])=>box(gM,x-0.03,x+0.03,0,0.7,z-0.03,z+0.03,MAT.wood,false));
 // två duschar i duschrummet mot ytterväggen
