@@ -355,7 +355,6 @@ box(gM,-0.48,-0.08,0,0.45,2.9,4.8,MAT.wood);                                    
 box(gM,-3.5,-1.9,0.7,0.8,5.4,6.1,mat(0xefe9df)); [[-3.4,5.5],[-3.4,6.0],[-2.0,5.5],[-2.0,6.0]].forEach(([x,z])=>box(gM,x-0.03,x+0.03,0,0.7,z-0.03,z+0.03,MAT.wood,false));
 // två duschar i duschrummet mot ytterväggen
 [-6.95,-5.85].forEach(x=>{ box(gM,x-0.45,x+0.45,0,0.04,1.72,2.6,MAT.slab,false); box(gM,x-0.05,x+0.05,1.95,2.05,1.72,1.8,MAT.metal,false); });
-box(gM,-6.41,-6.39,0.3,2.1,1.72,2.6,mat(0xe8ece6,{roughness:1,side:THREE.DoubleSide}),false);
 // sovrummet i 13: två sängar och en våningssäng
 { const sheet=mat(0xf4f1ea,{roughness:.95}), blanket=mat(0xb9c4b4,{roughness:.95});
   const bedM=(x0,x1,z0,z1,y)=>{ box(gM,x0,x1,y,y+0.25,z0,z1,MAT.wood); box(gM,x0+0.04,x1-0.04,y+0.25,y+0.4,z0+0.04,z1-0.04,sheet,false); box(gM,x0+0.05,x1-0.05,y+0.4,y+0.43,z0+0.5,z1-0.05,blanket,false); };
