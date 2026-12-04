@@ -891,7 +891,7 @@ video{max-width:100%}
     <h2>Kalender</h2>
     <p class="lede ev-lede">Kommande evenemang på Skutesjön. Anmälan och mer information finns på Facebook.</p>
     <ol class="ev-list" id="evList" aria-live="polite"></ol>
-    <p class="ev-note" id="evNote" hidden>Exempel – här visas era evenemang från Facebook när kopplingen är på plats.</p>
+    <p class="ev-note" id="evNote" hidden></p>
   </div>
 </section>
 
@@ -1277,21 +1277,17 @@ body.lb-lock{overflow:hidden}
 </script>
 <script>
 /* Kalender: hämtar Skutesjöns evenemang från Facebook via api/events.php (en PHP-fil på one.com som hämtar från Facebook).
-   Fallback: events.json (kan fyllas i för hand) och sist exempeldata (t.ex. i Claude-förhandsvisningen). */
+   Fallback: events.json (kan fyllas i för hand). Annars visas texten om att inga evenemang är planerade. */
 (function(){
   var list=document.getElementById('evList'), note=document.getElementById('evNote'); if(!list) return;
   var data=null, sample=false;
-  var SAMPLE=[
-    {id:'',name:'Kakaoceremoni vid fullmåne',start_time:'2027-01-13T18:30:00+0100',end_time:'2027-01-13T21:00:00+0100',description:'En kväll med ceremoniell kakao, stillhet och sång runt elden. Ingen förkunskap behövs – ta med varma kläder.'},
-    {id:'',name:'Bastu & aufguss – öppen kväll',start_time:'2027-01-24T17:00:00+0100',end_time:'2027-01-24T21:00:00+0100',description:'Vedeldad bastu, aufguss med dofter från skogen och bad i ån för den som vill.'},
-    {id:'',name:'Helgretreat: Landa i vintern',start_time:'2027-02-12T16:00:00+0100',end_time:'2027-02-14T14:00:00+0100',description:'Yoga, meditation, vegetarisk mat och tid i skogen. Boende i flerbäddsrum.'}];
+
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function pd(s){ if(!s) return null; return new Date(String(s).replace(/([+-]\d\d)(\d\d)$/,'$1:$2')); }
   function render(){
     var en=document.documentElement.lang==='en', loc=en?'en-GB':'sv-SE';
     var now=new Date(), ev=(data||[]).filter(function(e){ var en_=pd(e.end_time)||pd(e.start_time); return !e.is_canceled && en_ && en_>=now; })
       .sort(function(a,b){return pd(a.start_time)-pd(b.start_time);}).slice(0,12);
-    if(sample) ev=data;
     note.hidden=!sample;
     if(!ev.length){ list.innerHTML='<li class="ev-empty">'+(en?'No events planned right now – follow us on Facebook to hear first.':'Inga planerade evenemang just nu – följ oss på Facebook så hör du först.')+'</li>'; return; }
     list.innerHTML=ev.map(function(e){
@@ -1312,7 +1308,7 @@ body.lb-lock{overflow:hidden}
   function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ var a=Array.isArray(j)?j:(j&&j.events); if(!Array.isArray(a)) throw 0; return a; }); }
   get('api/events.php').catch(function(){ return get('events.json'); })
     .then(function(a){ data=a; sample=false; render(); })
-    .catch(function(){ data=SAMPLE; sample=true; render(); });
+    .catch(function(){ data=[]; sample=false; render(); });   // inga påhittade evenemang – visa tomt läge
   new MutationObserver(function(){ if(data) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
