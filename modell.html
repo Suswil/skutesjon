@@ -399,14 +399,13 @@ for(let i=0;i<11;i++){ const y=3.0-(i+1)*0.27, x=-12.3-(i+1)*0.28; box(gB,x,x+0.
   const hr=new THREE.Mesh(new THREE.BoxGeometry(L,0.06,0.06),MAT.wood); hr.position.set(-13.85,2.55,z); hr.rotation.z=Math.atan2(3.0,3.1); gB.add(hr);
   box(gB,-15.45,-15.37,0,1.0,z-0.04,z+0.04,MAT.wood,false); });
 for(let z=8.3;z<9.3;z+=0.5) box(gB,-12.36,-12.32,3.0,4.0,z-0.025,z+0.025,MAT.wood,false);
-// vedbod (västra halvan) och förråd (östra halvan) bakom huset
-(function(){ const g=new THREE.Group(); g.position.set(-13.9,1.9,-4.1); mainIn.add(g);
+// vedbod (västra halvan) och förråd (östra halvan) bakom huset – bruna plankväggar, båda stängda med var sin dörr
+(function(){ const g=new THREE.Group(); g.position.set(-13.9,1.9,-4.1); mainIn.add(g); const BR=tmat(boards('#5b4130',1,6));
   box(g,-4.4,4.4,0,0.15,-2.4,2.4,MAT.slab);
-  box(g,-4.4,4.4,0.15,2.5,-2.4,-2.25,MAT.red); box(g,-4.4,-4.25,0.15,2.5,-2.4,2.4,MAT.red); box(g,4.25,4.4,0.15,2.5,-2.4,2.4,MAT.red); box(g,-0.08,0.08,0.15,2.5,-2.4,2.4,MAT.red);
-  box(g,0.08,4.25,0.15,2.5,2.25,2.4,MAT.red); box(g,1.6,2.6,0.15,2.15,2.38,2.44,MAT.door,false);          // förrådet: stängt, dörr mot huset
-  [-4.3,-2.2,-0.1].forEach(x=>box(g,x-0.07,x+0.07,0.15,2.5,2.25,2.4,MAT.wood));                        // vedboden: öppen framsida
-  const ved=mat(0x8a6a4a,{roughness:1}); box(g,-4.1,-0.25,0.15,1.7,-2.1,0.6,ved);
-  for(let y=0.35;y<1.7;y+=0.3) box(g,-4.12,-0.23,y,y+0.03,0.6,0.62,mat(0xc2a27a),false);
+  box(g,-4.4,4.4,0.15,2.5,-2.4,-2.25,BR); box(g,-4.4,-4.25,0.15,2.5,-2.4,2.4,BR); box(g,4.25,4.4,0.15,2.5,-2.4,2.4,BR); box(g,-0.08,0.08,0.15,2.5,-2.4,2.4,BR);
+  box(g,-4.25,4.25,0.15,2.5,2.25,2.4,BR);
+  [-2.7,1.6].forEach(x=>box(g,x,x+1.0,0.15,2.15,2.38,2.44,MAT.door,false));                           // dörrar: vedbod och förråd
+  [-2.75,1.55].forEach(x=>{ box(g,x-0.05,x,0.15,2.2,2.38,2.46,MAT.trim,false); box(g,x+1.0,x+1.05,0.15,2.2,2.38,2.46,MAT.trim,false); box(g,x-0.05,x+1.05,2.15,2.22,2.38,2.46,MAT.trim,false); });
   const rf=new THREE.Mesh(new THREE.BoxGeometry(9.4,0.14,5.4),MAT.roof); rf.position.set(0,2.75,0); rf.rotation.x=0.08; rf.castShadow=true; g.add(rf);
 })();
 // north entrance porch
@@ -472,13 +471,13 @@ DW('x',8.3,0,15.5,[[0.8,2.0,'w',1.3,2.5],[2.4,3.6,'w',1.3,2.5],win(7.75,1.2),win
 // indraget entréparti vid andra dörren: 1,5 m brett, 1 m in, klätt i trä, taket går över som vanligt
 // indraget parti 1 m in från dörren till gaveln: öppet under tak, plattor på marken
 W(dormIn,'x',7.3,15.5,17.0,0.4,3.0,[[15.8,16.7,'d',0.4,2.5]],MAT.wood,0.18,0.09);
-W(dormIn,'x',7.3,17.0,20.5,0.4,3.0,[win(18.1,1.0)],MAT.mint,0.18,0.09);
+W(dormIn,'x',7.8,17.0,20.5,0.4,3.0,[win(18.1,1.0)],MAT.mint,0.18,0.09);   // ytterväggen vid 36 går ut till 7,8 så att två toaletter + två duschar ryms
+W(dormIn,'z',17.0,7.3,7.8,0.4,3.0,[],MAT.mint,0.18,0.09);
 W(dormIn,'z',15.5,7.3,8.3,0.4,3.0,[],MAT.wood,0.18,0.09);
-box(dormIn,15.59,20.6,0.38,0.43,7.39,8.32,MAT.stone);                                 // plattor
-for(let x=16.1;x<20.6;x+=0.5) box(dormIn,x-0.01,x+0.01,0.43,0.432,7.39,8.32,MAT.slab,false);
-box(dormIn,15.59,20.5,2.92,3.0,7.39,8.3,MAT.wood);                                      // tak undertill
+box(dormIn,15.59,17.0,0.38,0.43,7.39,8.32,MAT.stone); box(dormIn,17.0,20.6,0.38,0.43,7.89,8.32,MAT.stone);                                 // plattor
+for(let x=16.1;x<20.6;x+=0.5) box(dormIn,x-0.01,x+0.01,0.43,0.432,x<17?7.39:7.89,8.32,MAT.slab,false);
 DW('z',0,0,8.3,[[3.7,4.6,'d',0.8,2.85]]);
-DW('z',20.5,0,7.3,[]);
+DW('z',20.5,0,7.8,[]);
 DI('x',3.55,0,15.5,[0,3.1,6.2,9.3,12.4].map(x=>[x+2.0,x+2.8,'o',0.4,2.5]));
 DI('x',4.75,0,15.5,[[1.6,3.0,'o',0.4,2.5],[4.6,5.4,'o',0.4,2.5],[6.5,7.3,'o',0.4,2.5],[9.6,10.4,'o',0.4,2.5],[12.7,13.5,'o',0.4,2.5]]);
 [3.1,6.2,9.3,12.4].forEach(x=>DI('z',x,0,3.55,[]));
@@ -559,7 +558,7 @@ const ROOMS_D = [
   {n:'Korridor',x0:0,x1:15.5,z0:3.55,z1:4.75,t:'serv',small:1},
   {n:'Städskrubb',x0:15.5,x1:17,z0:0,z1:3.55,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:0,z1:3.55,t:'wet'},{n:'',x0:17,x1:20.5,z0:3.55,z1:4.15,t:'wet',small:1},
   {n:'Hall',x0:15.5,x1:17,z0:3.55,z1:4.75,t:'serv',small:1},
-  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:7.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:7.3,t:'wet'},{n:'',x0:17,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
+  {n:'Entré',x0:15.5,x1:17,z0:4.75,z1:7.3,t:'serv'},{n:'Toaletter & duschar',x0:17,x1:20.5,z0:4.75,z1:7.8,t:'wet'},{n:'',x0:17,x1:20.5,z0:4.15,z1:4.75,t:'wet',small:1},
   {n:'Altan',x0:-4,x1:0,z0:-0.85,z1:9.15,t:'deck',noFloor:1}
 ];
 roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
@@ -568,20 +567,20 @@ roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
 (function(){ const F=0.4, D0=19.0, curtain=mat(0xe8ece6,{roughness:1,side:THREE.DoubleSide});
   const toilet=(z0,z1)=>{ DI('z',D0,z0,z1,[[z0+0.15,z1-0.15,'d',F,2.4]]); const c=(z0+z1)/2;
     box(dormIn,20.0,20.4,F,F+0.42,c-0.2,c+0.2,MAT.white); box(dormIn,20.25,20.4,F+0.42,F+0.8,c-0.2,c+0.2,MAT.white); };
-  [[2.1,3.12],[3.12,4.15],[4.15,5.18],[5.18,6.2]].forEach(([a,b])=>toilet(a,b));
-  [3.12,5.18].forEach(z=>DI('x',z,D0,20.5,[])); DI('x',2.1,D0,20.5,[]); DI('x',6.2,D0,20.5,[]);
+  [[2.1,3.12],[3.12,4.15],[4.15,5.05],[5.05,5.95]].forEach(([a,b])=>toilet(a,b));
+  [3.12,5.05].forEach(z=>DI('x',z,D0,20.5,[])); DI('x',2.1,D0,20.5,[]); DI('x',5.95,D0,20.5,[]);
   const shower=(x0,x1,z0,z1)=>{ box(dormIn,x0+0.05,x1-0.05,F,F+0.05,z0+0.05,z1-0.05,MAT.slab,false);
     const cx=(x0+x1)/2, cz=(z0+z1)/2; box(dormIn,20.36,20.41,F+1.9,F+2.0,cz-0.05,cz+0.05,MAT.metal,false); };
   // 34: två duschar längs gaveln, draperi emellan och framför
   shower(D0,20.5,0.05,1.05); shower(D0,20.5,1.05,2.05);
   box(dormIn,D0,20.45,F+0.3,F+2.1,1.04,1.06,curtain,false); box(dormIn,D0,20.45,F+2.1,F+2.13,1.03,1.07,MAT.metal,false);
   box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,0.1,0.75,curtain,false); box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,1.35,2.0,curtain,false);
-  // 36: två duschar (mindre utrymme efter indraget), draperi emellan
-  box(dormIn,D0,20.5,F,F+0.05,6.25,7.2,MAT.slab,false);
-  box(dormIn,19.74,19.76,F+0.3,F+2.1,6.25,7.2,curtain,false); box(dormIn,D0,19.55,F+0.3,F+2.1,6.24,6.26,curtain,false); box(dormIn,19.95,20.45,F+0.3,F+2.1,6.24,6.26,curtain,false); box(dormIn,19.73,19.77,F+2.1,F+2.13,6.25,7.2,MAT.metal,false);
-  [19.37,20.12].forEach(x=>box(dormIn,x-0.05,x+0.05,F+1.9,F+2.0,7.1,7.16,MAT.metal,false));
+  // 36: två duschar på samma sätt som i 34 (bredvid varandra längs gaveln), draperi emellan och framför
+  shower(D0,20.5,5.97,6.87); shower(D0,20.5,6.87,7.75);
+  box(dormIn,D0,20.45,F+0.3,F+2.1,6.86,6.88,curtain,false); box(dormIn,D0,20.45,F+2.1,F+2.13,6.85,6.89,MAT.metal,false);
+  box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,6.05,6.6,curtain,false); box(dormIn,D0-0.01,D0+0.01,F+0.3,F+2.1,7.15,7.7,curtain,false);
   // handfat mot väggen mitt emot duscharna
-  [[0.55,0.28],[1.6,0.28],[6.45,0.23],[7.0,0.23]].forEach(([z,w])=>{ box(dormIn,17.1,17.55,F+0.78,F+0.9,z-w,z+w,MAT.white); box(dormIn,17.06,17.1,F+1.15,F+1.85,z-w+0.03,z+w-0.03,MAT.glass,false); });
+  [[0.55,0.28],[1.6,0.28],[6.6,0.26],[7.3,0.26]].forEach(([z,w])=>{ box(dormIn,17.1,17.55,F+0.78,F+0.9,z-w,z+w,MAT.white); box(dormIn,17.06,17.1,F+1.15,F+1.85,z-w+0.03,z+w-0.03,MAT.glass,false); });
 })();
 // lägergårdens kök (efter Suuuz skiss): bänk med diskho mot WC-väggen, bänk längs fönsterväggen som slutar med kyl,
 // soffa mot korridorväggen, bord + soffa mot gaveln, hylla vid gaveln
@@ -596,7 +595,10 @@ roomFloors(dormIn,ROOMS_D,0.4,'dorm',dormIn);
   box(dormIn,0.95,2.2,F,F+0.42,4.85,5.55,sofa); box(dormIn,0.95,2.2,F+0.42,F+0.85,4.85,5.05,sofa);        // soffa mot korridorväggen
   box(dormIn,1.15,1.85,F+0.7,F+0.75,5.75,7.3,M.wood); [[1.2,5.8],[1.2,7.2],[1.8,5.8],[1.8,7.2]].forEach(([x,z])=>box(dormIn,x-0.03,x+0.03,F,F+0.7,z-0.03,z+0.03,M.wood,false));
   box(dormIn,0.3,0.95,F,F+0.42,5.85,7.4,sofa); box(dormIn,0.12,0.32,F+0.42,F+0.85,5.85,7.4,sofa);        // soffa mot gaveln
-  box(dormIn,0.1,0.42,F,F+1.6,4.85,5.75,M.wood);                                                        // hylla
+  // rundad hörnhylla i hörnet vid gaveln
+  { const r=0.62, cx=0.1, cz=4.85;
+    for(let y=F+0.02;y<F+1.75;y+=0.42){ const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.035,20,1,false,0,Math.PI/2),M.wood); s.position.set(cx,y,cz); s.castShadow=true; dormIn.add(s); }
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,1.72,6),M.wood); post.position.set(cx+r*0.7071,F+0.86,cz+r*0.7071); dormIn.add(post); }
   // WC: toalett och handfat mot väggen mot rum 6, inget fönster
   box(dormIn,5.75,6.15,F,F+0.42,5.05,5.5,M.white); box(dormIn,5.95,6.15,F+0.42,F+0.8,5.05,5.5,M.white);
   box(dormIn,5.8,6.15,F+0.78,F+0.88,7.4,7.95,M.white);
@@ -654,8 +656,8 @@ const road = ribbon([[-40,1353],[200,1362],[450,1372],[700,1302],[1000,1212],[15
   // flaggstänger
   [[-2.2,18.2],[9.6,18.2]].forEach(([x,z])=>{ box(g,x-0.05,x+0.05,0,8.5,z-0.05,z+0.05,MAT.white); box(g,x+0.05,x+1.3,7.3,8.3,z-0.01,z+0.01,MAT.white,false); });
   // bryggan ut i vattnet
-  box(g,-3.6,-2.0,0.28,0.4,30,41,MAT.deck);
-  for(let z=31;z<41;z+=2.5){ box(g,-3.6,-3.45,-0.4,0.3,z,z+0.15,MAT.wood,false); box(g,-2.15,-2.0,-0.4,0.3,z,z+0.15,MAT.wood,false); }
+  box(g,-3.6,-2.0,0.28,0.4,30,35.5,MAT.deck);
+  for(let z=30.8;z<35.5;z+=2.3){ box(g,-3.6,-3.45,-0.4,0.3,z,z+0.15,MAT.wood,false); box(g,-2.15,-2.0,-0.4,0.3,z,z+0.15,MAT.wood,false); }
 })();
 
 // Sjön har vuxit igen: vass över norra delen, öppet vatten kvar vid bryggan, en kanal och i södra delen
@@ -666,12 +668,13 @@ const openPoly = flatShape([[-4,29],[6,24],[18,26],[22,33],[16,41],[4,44],[-6,39
 const channel = ribbon([[22,26],[16,34],[8,46],[-2,62],[-10,82],[-16,104],[-22,126],[-26,146]],4.5,0.075,WATER2);
 
 // Träbron där vägen korsar ån (flyttad 2026-12-03 efter Suuuz skiss)
-const BRIDGE=[42.3,1.2,Math.atan2(-9.6,-10.1)];
+const BRIDGE=[40.4,0.75,Math.atan2(-0.235,0.972)];   // mitt på ån, rakt över
 (function bridge(){
   const g=new THREE.Group(); g.position.set(BRIDGE[0],0,BRIDGE[1]); g.rotation.y=BRIDGE[2]; scene.add(g);
-  box(g,-7,7,0.45,0.62,-1.6,1.6,MAT.wood);
-  [-1.55,1.55].forEach(z=>{ box(g,-7,7,1.5,1.58,z-0.05,z+0.05,MAT.wood,false); for(let x=-7;x<=7;x+=1.4) box(g,x-0.05,x+0.05,0.62,1.5,z-0.05,z+0.05,MAT.wood,false); });
-  for(let x=-5;x<=5;x+=2.5){ box(g,x-0.12,x+0.12,-0.5,0.45,-1.5,-1.25,MAT.wood,false); box(g,x-0.12,x+0.12,-0.5,0.45,1.25,1.5,MAT.wood,false); }
+  box(g,-4.6,4.6,0.4,0.56,-1.6,1.6,MAT.wood);
+  [-1.55,1.55].forEach(z=>{ box(g,-4.6,4.6,1.45,1.53,z-0.05,z+0.05,MAT.wood,false); for(let x=-4.6;x<=4.61;x+=1.15) box(g,x-0.05,x+0.05,0.56,1.45,z-0.05,z+0.05,MAT.wood,false); });
+  [-4.6,4.6].forEach(x=>box(g,x-(x<0?0:1.2),x+(x<0?1.2:0),0,0.42,-1.75,1.75,MAT.stone));          // landfästen på stränderna
+  box(g,-0.12,0.12,-0.5,0.4,-1.5,-1.25,MAT.wood,false); box(g,-0.12,0.12,-0.5,0.4,1.25,1.5,MAT.wood,false);
 })();
 
 // football pitch
@@ -682,16 +685,18 @@ const line=mat(0xf4f4ef);
 [[-27.5,-27.35],[27.35,27.5]].forEach(r=>box(pitch,r[0],r[1],0.08,0.1,-50,50,line,false));
 
 // small outbuildings
-function shed(x,z,w,d,r){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=r||0; scene.add(g);
-  box(g,-w/2,w/2,0,2.4,-d/2,d/2,MAT.red); box(g,-w/2-0.3,w/2+0.3,2.4,2.6,-d/2-0.3,d/2+0.3,MAT.roof); }
-shed(-21,2.5,3.5,4.5,0.3); shed(...P(955,870),4,4,0);   // boden vid ån (P(843,940)) borttagen 2026-12-03
+const BROWN=tmat(boards('#5b4130',1,6));
+function shed(x,z,w,d,r,m){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=r||0; scene.add(g);
+  box(g,-w/2,w/2,0,2.4,-d/2,d/2,m||MAT.red); box(g,-w/2-0.3,w/2+0.3,2.4,2.6,-d/2-0.3,d/2+0.3,MAT.roof); }
+shed(-21,2.5,3.5,4.5,0.3,BROWN);   // garaget – bruna väggar
+ shed(...P(955,870),4,4,0);   // boden vid ån (P(843,940)) borttagen 2026-12-03
 
 /* ===== Efter Suuuz skiss 2026-12-03: väg, parkering, scen, utekafé, bollbana, tipi ===== */
 function flatPoly(pts,y,m){ const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z))); const geo=new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI/2);
   const me=new THREE.Mesh(geo,m); me.position.y=y; me.receiveShadow=true; scene.add(me); }
 const GRAVEL2=tmat(gravelTex,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide});
 // grusväg från bron upp förbi lägergården till fotbollsplanen
-const road2 = ribbon([[38.7,4.3],[43.9,0.6],[48.8,-5.3],[55.5,-14.3],[64.1,-23.4],[76,-31.8],[90,-43.6],[101.7,-57.3],[105.2,-70.2],[102.2,-82.4],[100.5,-99.6],[105.1,-126.1],[108,-146],[116,-158]],4.5,0.055,GRAVEL2);
+const road2 = ribbon([[44.9,1.8],[47.6,-1.6],[50.5,-7.6],[55.5,-14.3],[64.1,-23.4],[76,-31.8],[90,-43.6],[101.7,-57.3],[105.2,-70.2],[102.2,-82.4],[100.5,-99.6],[105.1,-126.1],[108,-146],[116,-158]],4.5,0.055,GRAVEL2);
 // grusparkering längs vägen och längre bort innan fotbollsplanen
 flatPoly([[88.9,-53.8],[96.6,-68.7],[104,-69.8],[97.5,-51]],0.05,GRAVEL2);
 flatPoly([[95.5,-136],[107.1,-133.3],[100.6,-114.1],[94.8,-127]],0.05,GRAVEL2);
@@ -734,7 +739,7 @@ const SITE_CLEAR=[[79,-15,9],[131,-15,13],[146.8,-1.2,16],[145.5,26.8,12],[100,-
 // site labels
 addLabel('Skutesjön','',scene,...(()=>{const p=P(560,1300);return [p[0],1,p[1]]})(),'site','site');
 addLabel('Vassen','',scene,...(()=>{const p=P(900,1130);return [p[0],1,p[1]]})(),'site','site');
-addLabel('Bryggan','',scene,8,1.5,40,'site','site');
+addLabel('Bryggan','',scene,7.4,1.5,28,'site','site');
 addLabel('Bron','',scene,BRIDGE[0],2,BRIDGE[1],'site','site');
 addLabel('Kilen','',scene,...(()=>{const p=P(930,860);return [p[0],1,p[1]]})(),'site','site');
 addLabel('Fotbollsplan','',scene,fx,1,fz,'site','site');
@@ -898,12 +903,12 @@ addLabel('Lägergården','Övernattning · ≈ 170 m²',dormOuter,0,6.6,0,'bldg'
     const g=new THREE.ExtrudeGeometry(sh,{depth:3.6,steps:16,bevelEnabled:false}); g.translate(0,0,-1.8);
     const pp=g.attributes.position; for(let i=0;i<pp.count;i++){ const z=pp.getZ(i), t=Math.abs(z)/1.8; if(t>.4){ const u=(t-.4)/.6, k=1-u*u*.94; pp.setX(i,pp.getX(i)*k); pp.setY(i,pp.getY(i)+u*u*.14);} }
     g.computeVertexNormals();
-    const B=new THREE.Group(); B.position.set(-5.0,.04,36.2); B.rotation.y=.08; mainIn.add(B);
+    const B=new THREE.Group(); B.position.set(-5.0,.04,33.6); B.rotation.y=.08; mainIn.add(B);
     const hull=new THREE.Mesh(g,mat(0xe9e5dc,{side:THREE.DoubleSide,roughness:.6})); hull.castShadow=true; B.add(hull);
     const inner=new THREE.Mesh(g,mat(0x8a6c4f,{side:THREE.BackSide,roughness:.9})); inner.scale.set(.97,1,.99); B.add(inner);
     box(B,-.5,.5,.33,.37,-.25,.05,MAT.wood,false); box(B,-.46,.46,.33,.37,.9,1.15,MAT.wood,false);
     [[-.5,1],[.5,-1]].forEach(([x,d])=>{ const o=new THREE.Mesh(new THREE.BoxGeometry(.05,.04,2.4),MAT.wood); o.position.set(x*.9,.45,-.3); o.rotation.y=d*.12; B.add(o); });
-    box(mainIn,-3.62,-3.58,0.4,1.0,36.1,36.18,MAT.metal,false); // knap på bryggan
+    box(mainIn,-3.62,-3.58,0.4,1.0,33.5,33.58,MAT.metal,false); // knap på bryggan
   })();
   // Fotbollsmål
   [-50,50].forEach(zz=>{ const s=Math.sign(zz); const W=MAT.frame;
