@@ -904,9 +904,8 @@ video{max-width:100%}
       </div>
       <div class="mail-actions">
         <a class="mail-cta" id="mailBtn" href="mailto:kontakt@skutesjon.se">Mejla Skutesjön <span aria-hidden="true">→</span></a>
-        <span class="addr"><span class="addr-txt" id="addrTxt">kontakt@skutesjon.se</span><button class="btn-line light" id="copyAddr" type="button">Kopiera adress</button></span>
+        <span class="addr"><span class="addr-txt" id="addrTxt">kontakt@skutesjon.se</span></span>
       </div>
-      <p class="mail-help">Öppnas inget mejlprogram? Kopiera texten och klistra in den i ett nytt mejl.</p>
     </div>
   </div>
 </section>
@@ -1115,7 +1114,6 @@ video{max-width:100%}
       try{ navigator.clipboard.writeText(text).then(function(){ if(st) st.textContent = okMsg; setTimeout(function(){ if(st) st.textContent=''; }, 2500); }, fallback); }catch(e){ fallback(); }
     }
     document.getElementById('copyDraft').addEventListener('click', function(){ var d = build(); copy((en()?'To: ':'Till: ') + ADDR + '\n' + (en()?'Subject: ':'Ämne: ') + d.subj + '\n\n' + d.t, body, en() ? 'The text is copied' : 'Texten är kopierad'); });
-    document.getElementById('copyAddr').addEventListener('click', function(){ copy(ADDR, document.getElementById('addrTxt'), en() ? 'Address copied' : 'Adressen är kopierad'); });
     mailBtn.addEventListener('click', build);
     window.skuteSetDates = function(d){ dates.value = d; build(); };
     new MutationObserver(function(){ document.querySelectorAll('.faq-more').forEach(moreLabel); build(); }).observe(root, {attributes:true, attributeFilter:['lang']});
