@@ -67,6 +67,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);overflow:hi
 @media (max-width:820px),(pointer:coarse){.bar .desk-only{display:none}}
 @media (max-width:640px){.bar{gap:8px 10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}.bar .glabel{display:none}
   .bar .seg button,.bar .pill{padding:9px 11px;font-size:12.5px}}
+/* smala mobiler: varje grupp får hela bredden, knapparna delar lika, Visa blir 2×2 så att inget klipps */
+@media (max-width:560px){.bar .grp{width:100%}.bar .seg{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+  .bar .seg button{padding:10px 6px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+  .bar #views{grid-auto-flow:row;grid-template-columns:1fr 1fr;border-radius:16px}
+  .bar #views button:nth-child(2n){border-right:0!important}.bar #views button:nth-child(-n+2){border-bottom:1px solid var(--line)!important}
+  .bar .pill{flex:1;text-align:center}}
 
 .panel{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;width:300px;max-height:calc(100% - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
   overflow:auto;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
