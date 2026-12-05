@@ -125,6 +125,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   h1{font-size:26px} .lede{display:none}
   .hint{display:none}
 }
+
+/* fotokort: riktiga bilder kopplade till numren */
+.mk.ph{box-shadow:0 0 0 3px rgba(245,240,232,.55),0 2px 8px rgba(0,0,0,.28)}
+.mk.ph::before{content:"";position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:#F5F0E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F3B33' stroke-width='2.6'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.2'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.phc{position:absolute;left:14px;bottom:14px;z-index:6;width:min(380px,calc(100% - 28px));background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.28);overflow:hidden}
+.phc[hidden]{display:none}
+.phc-img{position:relative;aspect-ratio:4/3;background:#1d241f}
+.phc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.phc-img .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(245,240,232,.9);color:#2F3B33;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.phc-img .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phc-img .prev{left:8px}.phc-img .next{right:8px}
+.phc-img .cnt{position:absolute;left:10px;bottom:8px;font:600 11px/1 var(--f-body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.05em}
+.phc-img .cr{position:absolute;right:10px;bottom:8px;font:500 10px/1 var(--f-body);color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.phc-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.phc-head .n{flex:none;width:24px;height:24px;border-radius:50%;background:#2F3B33;color:#F5F0E8;font:600 11px/24px var(--f-body);text-align:center}
+.phc-head h2{flex:1;margin:0;font:500 15px/1.25 var(--f-body);color:var(--ink)}
+.phc-head .x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
+@media (max-width:640px){.phc{left:10px;right:10px;bottom:10px;width:auto}.phc-img{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -132,6 +150,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div id="app">
   <div id="stage"></div>
   <div id="labels"></div>
+  <div class="phc" id="phc" hidden role="dialog" aria-label="Bilder">
+    <div class="phc-img"><img alt=""><button class="nav prev" type="button" aria-label="Föregående bild"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" type="button" aria-label="Nästa bild"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="cnt"></span><span class="cr"></span></div>
+    <div class="phc-head"><span class="n"></span><h2></h2><button class="x" type="button" aria-label="Stäng bilderna">×</button></div>
+  </div>
   <p class="hint">Dra för att vrida · pilarna, högerklick eller två fingrar för att flytta dig · scrolla eller nyp för att zooma</p>
 </div>
 <nav class="bar" id="bar" aria-label="Styr 3D-modellen">
@@ -1005,9 +1027,57 @@ function focusMarker(n){
   if(L.room){ inside=true; if(L.tag==='B'||L.tag==='M') floor=L.tag; setFilter(L.group,false); focusRoom(L.parent,L.room,L.ry); }
   else if(L.kind==='bldg'){ inside=false; setFilter(L.group,true); }
   else { setFilter('out',false); const c=L.parent.localToWorld(L.p.clone()); c.y=0; fly(c.clone().add(new V3(-22,26,30)),c); }
-  labelsOn=true; $('#numBtn').textContent='Dölj nummer';
+  labelsOn=true; $('#numBtn').textContent='Dölj nummer'; if(typeof phOpen==='function') phOpen(L);
   ordered.forEach(x=>x.el.classList.toggle('hl',x===L)); clearTimeout(hlT); hlT=setTimeout(()=>L.el.classList.remove('hl'),3200);
 }
+
+/* ================= Riktiga bilder per nummer ================= */
+const R=n=>'img/rum/'+n+'-960.webp', S=n=>'img/skute-'+n+'.jpg', HH=n=>'img/hero/'+n+'-900.jpg';
+const DANIEL='Foto: Daniel von Malmborg', MARLEY='Foto: Marley Lima', AMIRA='';
+const PH={
+  // Gemenskapshuset
+  'main|bldg|Gemenskapshuset':[['img/skute-hero-1200.jpg',MARLEY],[R('yogasal-ljus')],[R('vardagsrum')],[R('koket')]],
+  'B|Yogasal':[[R('yogasal-ljus')],[R('yogasal-bred')]],
+  'B|Kök':[[R('koket')],[R('koket-2')],[R('koksfonster')]],
+  'B|Kök · bänk & kyl':[[R('koket-4')],[R('koket-2')]],
+  'B|Vardagsrum':[[R('vardagsrum')],[R('vardagsrum-2')],[R('kamin')],[R('matsal')],[R('instrument')],[R('julstjarna')],[R('skap')],[R('detalj')],[R('katten')]],
+  'B|Solaltan':[[R('veranda')]],
+  'M|Bastu · vedeldad':[[R('bastu')],[R('bastu-dorr')]],
+  'M|Spa':[[R('vilorum')],[R('bastu-vila')],[R('spa-detalj')],[R('utsikt')]],
+  'M|Omklädningsrum':[[R('vilorum-2')],[R('bastu-dorr')]],
+  // Lägergården
+  'dorm|bldg|Lägergården':[[R('sovhus')],[R('sovrum-3')],[R('sittgrupp')]],
+  'dorm|Rum':[[R('sovhus')],[R('sovrum-3')],[R('sovrum-4')],[R('sovrum-5')],[R('sovrum-7')],[R('sovhus-detalj')],[R('enkelrum-2')]],
+  'dorm|Toaletter & duschar · dam':[[R('duschar')],[R('dusch-3')],[R('duschrum')],[R('dusch-1')],[R('dusch-2')]],
+  'dorm|Toaletter & duschar · herr':[[R('duschrum')],[R('duschar')],[R('dusch-3')],[R('dusch-2')],[R('dusch-1')]],
+  'dorm|Entré':[[R('sittgrupp')]],
+  // Utomhus
+  'site|Skutesjön':[[R('utsikt-2')],[S('ca77e08b7f')],[HH('cirkel-skog'),DANIEL],[S('eb10eb319f')],[S('4eedf26e82')]],
+  'site|Bryggan':[[S('499c930ad2')],[S('ca77e08b7f')]],
+  'site|Bron':[[S('fef5017d93')]],
+  'site|Ån':[[S('b126008eca')],[S('90fba1b857')],[S('5cf2defd73')],[S('fef5017d93')]],
+  'site|Tipi':[[HH('tipi-ang'),DANIEL],[HH('tipi-kvall'),DANIEL],[S('edd52808b3')]],
+  'site|Scen':[[HH('scen'),DANIEL]],
+  'site|Camping':[[HH('festtalt'),DANIEL],[HH('dans'),DANIEL],[S('a906a8f405')],[S('3f00612bab')]]
+};
+function photosFor(L){
+  const t=L.kind==='bldg'?(L.parent===mainOuter?'main':'dorm')+'|bldg':L.tag;
+  return PH[t+'|'+L.name] || (L.tag==='dorm'&&/^Rum \d/.test(L.name) ? PH['dorm|Rum'] : null);
+}
+ordered.forEach(L=>{ if(photosFor(L)) L.el.classList.add('ph'); });
+const phc=$('#phc'), phImg=phc.querySelector('img'); let phList=[], phI=0;
+function phShow(i){ phI=(i+phList.length)%phList.length; const [src,cr]=phList[phI];
+  phImg.src=src; phc.querySelector('.cnt').textContent=phList.length>1?(phI+1)+' / '+phList.length:'';
+  phc.querySelector('.cr').textContent=cr||''; phc.querySelectorAll('.nav').forEach(b=>b.hidden=phList.length<2);
+  const nx=phList[(phI+1)%phList.length]; if(nx){ const im=new Image(); im.src=nx[0]; } }
+function phOpen(L){ const list=photosFor(L); if(!list){ phc.hidden=true; return; }
+  phList=list; phc.querySelector('.n').textContent=L.n; phc.querySelector('h2').textContent=L.name; phc.hidden=false; phShow(0); }
+phc.querySelector('.prev').addEventListener('click',()=>phShow(phI-1));
+phc.querySelector('.next').addEventListener('click',()=>phShow(phI+1));
+phc.querySelector('.x').addEventListener('click',()=>{ phc.hidden=true; });
+addEventListener('keydown',e=>{ if(phc.hidden) return; if(e.key==='Escape') phc.hidden=true; });
+let phX=null; phc.addEventListener('touchstart',e=>{phX=e.touches[0].clientX},{passive:true});
+phc.addEventListener('touchend',e=>{ if(phX===null) return; const dx=e.changedTouches[0].clientX-phX; if(Math.abs(dx)>40) phShow(phI+(dx<0?1:-1)); phX=null; },{passive:true});
 labelLayer.addEventListener('click',e=>{ const b=e.target.closest('.mk'); if(b) focusMarker(+b.textContent); });
 $('#vmode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; inside=b.dataset.v!=='out'; lowWalls=b.dataset.v==='low';
   if(inside && filter==='all') setFilter('main'); else applyMode(); });
@@ -1037,12 +1107,12 @@ $('#numBtn').addEventListener('click',()=>{ labelsOn=!labelsOn; $('#numBtn').tex
   });
   controls.addEventListener('end',()=>{ const off=camera.position.clone().sub(controls.target); mark(off.y/off.length()>0.985?'top':'tilt'); });
 })();
-$('#resetBtn').addEventListener('click',()=>{ inside=false; floor='B'; setFilter('main'); });
+$('#resetBtn').addEventListener('click',()=>{ phc.hidden=true; inside=false; floor='B'; setFilter('main'); });
 const inFrame = window.self!==window.top;
 if(inFrame){document.querySelector('.hint').style.display='none';}
 addEventListener('storage',e=>{ if(e.key==='skute-theme'){ document.documentElement.setAttribute('data-theme',e.newValue==='dark'?'dark':'light'); } });
 // förteckning till sajten ("Vad finns var") + styrning därifrån
-function legend(){ return GROUPS.map(([k,t])=>({key:k,title:t,items:ordered.filter(L=>L.group===k).map(L=>({n:L.n,name:L.name,floor:L.tag==='B'?'Bottenvåning':L.tag==='M'?'Markvåning':''}))})); }
+function legend(){ return GROUPS.map(([k,t])=>({key:k,title:t,items:ordered.filter(L=>L.group===k).map(L=>({n:L.n,name:L.name,ph:!!photosFor(L),floor:L.tag==='B'?'Bottenvåning':L.tag==='M'?'Markvåning':''}))})); }
 function sendLegend(){ if(inFrame){ try{ parent.postMessage({type:'skute3d-legend',groups:legend()},'*'); }catch(e){} } }
 addEventListener('message',e=>{ const d=e.data||{}; if(d.type==='skute3d-focus') focusMarker(+d.n); if(d.type==='skute3d-hello') sendLegend(); });
 sendLegend();

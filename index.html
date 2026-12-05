@@ -699,6 +699,7 @@ video{max-width:100%}
 .hc-credit{position:absolute;right:14px;bottom:12px;z-index:2;margin:0;font-size:.7rem;letter-spacing:.04em;color:rgba(246,245,240,.85);text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
 @media (max-width:560px){.hc-credit{right:10px;bottom:34px}}
 @media (prefers-reduced-motion:reduce){.hc-slide{transition:none}}
+.lg-ph{margin-left:auto;display:inline-flex;color:var(--moss-deep);opacity:.85}
 </style>
 </head>
 <body>
@@ -1296,7 +1297,7 @@ body.lb-lock{overflow:hidden}
     var open={}; box.querySelectorAll('details[open]').forEach(function(d){open[d.dataset.g]=1;});
     box.innerHTML='<div class="lg-cols">'+
       groups.map(function(g){return '<details data-g="'+esc(g.title)+'"'+(open[g.title]?' open':'')+'><summary><span>'+esc(g.title)+'</span><span class="lg-c">'+g.items.length+'</span></summary><ul>'+g.items.map(function(it){
-        return '<li><button type="button" data-n="'+(+it.n)+'"><span class="lg-n">'+(+it.n)+'</span><span>'+esc(it.name)+'</span>'+(it.floor?'<span class="lg-f">'+esc(it.floor)+'</span>':'')+'</button></li>';}).join('')+'</ul></details>';}).join('')+'</div>';
+        return '<li><button type="button" data-n="'+(+it.n)+'"><span class="lg-n">'+(+it.n)+'</span><span>'+esc(it.name)+'</span>'+(it.floor?'<span class="lg-f">'+esc(it.floor)+'</span>':'')+(it.ph?'<span class="lg-ph" title="Bilder" aria-label="har bilder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span>':'')+'</button></li>';}).join('')+'</ul></details>';}).join('')+'</div>';
     if(window.skuteTranslate) try{window.skuteTranslate(box);}catch(e){}
   }
   addEventListener('message',function(e){var d=e.data||{}; if(d.type==='skute3d-legend'&&d.groups) render(d.groups);});
