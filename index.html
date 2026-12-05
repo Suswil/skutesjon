@@ -720,7 +720,7 @@ video{max-width:100%}
   <button class="menu-btn" id="menuBtn" aria-label="Meny" aria-expanded="false" aria-controls="mobileNav"><span></span></button></div>
   </div>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny"><button class="close" aria-label="Stäng">×</button><ul><li><a href="#platsen">Platsen</a></li><li><a href="#om">Om oss</a></li><li><a href="#faciliteter">Faciliteter</a></li><li><a href="#hyra">Hyra platsen</a></li><li><a href="yggdrasil.html">Festivalen Yggdrasil</a></li><li><a href="#boende">Frågor &amp; svar</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#boka">Kontakt</a></li><li><a href="#hitta">Hitta hit</a></li></ul><a class="btn solid" href="#boka">Kontakt</a><button class="lang-btn" type="button" style="margin-top:20px" aria-label="Switch to English">EN</button><button class="theme-txt" type="button" aria-pressed="false">Mörkgrönt läge</button></nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny"><button class="close" aria-label="Stäng">×</button><ul><li><a href="#platsen">Platsen</a></li><li><a href="#om">Om oss</a></li><li><a href="#faciliteter">Faciliteter</a></li><li><a href="#hyra">Hyra platsen</a></li><li><a href="#boka">Kontakt</a></li><li><a href="yggdrasil.html">Festivalen Yggdrasil</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#hitta">Hitta hit</a></li><li><a href="#boende">Frågor &amp; svar</a></li></ul><a class="btn solid" href="#boka">Kontakt</a><button class="lang-btn" type="button" style="margin-top:20px" aria-label="Switch to English">EN</button><button class="theme-txt" type="button" aria-pressed="false">Mörkgrönt läge</button></nav>
 
 <main id="top">
 
@@ -873,6 +873,104 @@ video{max-width:100%}
   </div>
 </section>
 
+<section class="mailband" id="boka">
+  <div class="wrap mail-grid">
+    <div class="mail-left">
+      <p class="eyebrow">Kontakt</p>
+      <h2 class="mail-title">Skicka <em>ett mejl.</em></h2>
+      <p class="mail-lead">Det behöver inte vara färdigt. Svara på tre frågor så skriver vi mejlet åt dig. Vi återkommer inom några dagar med förslag på upplägg och pris.</p>
+      <div class="q3">
+        <fieldset class="q"><legend><span class="qn">1</span>Vad vill ni skapa?<span class="q-hint">Välj gärna flera</span></legend>
+          <div class="chips" data-key="type"><button type="button" class="chip" aria-pressed="false">Retreat &amp; yoga</button><button type="button" class="chip" aria-pressed="false">Ceremoni &amp; cirkel</button><button type="button" class="chip" aria-pressed="false">Kurs</button><button type="button" class="chip" aria-pressed="false">Bröllop &amp; firande</button><button type="button" class="chip" aria-pressed="false">Spa &amp; bastu</button><button type="button" class="chip" aria-pressed="false">Företagsretreat</button><button type="button" class="chip" aria-pressed="false" data-own="1">Något eget</button></div>
+          <label class="q-field" for="qOwn" id="qOwnWrap" hidden>Något eget<input id="qOwn" type="text" autocomplete="off" placeholder="t.ex. dansworkshop, släktträff eller sångcirkel"></label>
+        </fieldset>
+        <fieldset class="q"><legend><span class="qn">2</span>Hur många är ni?</legend>
+          <div class="chips" data-key="size"><button type="button" class="chip" aria-pressed="false">Under 10</button><button type="button" class="chip" aria-pressed="false">10–20</button><button type="button" class="chip" aria-pressed="false">20–40</button><button type="button" class="chip" aria-pressed="false">Fler än 40</button></div>
+          <p class="q-note" id="qNote40" hidden>Sovhuset rymmer ca 40. Vi löser gärna resten tillsammans.</p>
+        </fieldset>
+        <fieldset class="q"><legend><span class="qn">3</span>När och hur länge?</legend>
+          <div class="chips" data-key="len"><button type="button" class="chip" aria-pressed="false">En kväll</button><button type="button" class="chip" aria-pressed="false">En dag</button><button type="button" class="chip" aria-pressed="false">En helg</button><button type="button" class="chip" aria-pressed="false">En vecka</button></div>
+          <label class="q-field" for="qDates">Datum<input id="qDates" type="text" autocomplete="off" placeholder="t.ex. 6–8 november, eller våren 2027"></label>
+        </fieldset>
+        <label class="q-field" for="qIdea">Er idé med egna ord (valfritt)<textarea id="qIdea" rows="3" placeholder="Vad vill ni göra här?"></textarea></label>
+      </div>
+    </div>
+    <div class="mail-right">
+      <div class="draft" aria-label="Mejlutkast">
+        <dl class="draft-head"><dt>Till</dt><dd>kontakt@skutesjon.se</dd><dt>Ämne</dt><dd id="draftSubj">Förfrågan – hyra Skutesjön</dd></dl>
+        <pre id="draftBody"></pre>
+        <div class="draft-foot"><span class="draft-status" id="draftStatus" role="status" aria-live="polite"></span><button class="btn-line" id="copyDraft" type="button">Kopiera texten</button></div>
+      </div>
+      <div class="mail-actions">
+        <a class="mail-cta" id="mailBtn" href="mailto:kontakt@skutesjon.se">Mejla Skutesjön <span aria-hidden="true">→</span></a>
+        <span class="addr"><span class="addr-txt" id="addrTxt">kontakt@skutesjon.se</span><button class="btn-line light" id="copyAddr" type="button">Kopiera adress</button></span>
+      </div>
+      <p class="mail-help">Öppnas inget mejlprogram? Kopiera texten och klistra in den i ett nytt mejl.</p>
+    </div>
+  </div>
+</section>
+
+<section class="events-sec" id="kalender">
+  <div class="wrap">
+    <h2>Kalender</h2>
+    <div class="ev-fb">
+      <p class="lede">Kakaoceremonier, retreats, bastukvällar och Yggdrasil – alla kommande evenemang läggs upp på vår Facebooksida. Där ser du datum, tider och hur du anmäler dig.</p>
+      <a class="btn solid" id="fbEvents" href="https://www.facebook.com/share/18jd11dMx2/" target="_blank" rel="noopener">Se evenemangen på Facebook →</a>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="hitta">
+  <div class="wrap find-grid">
+    <div>
+      <h2>Hitta hit</h2>
+      <dl>
+        <dt>Adress</dt><dd>Skutesjövägen 27, 511 92 Örby</dd>
+        <dt>Med bil</dt><dd>Parkering finns vid infarten. Sista biten är grusväg.</dd>
+        <dt>Kollektivt</dt><dd>Närmaste station och busshållplats är Kinna. Vi hjälper till att samordna hämtning för grupper.</dd>
+        <dt>Kontakt</dt><dd><a href="mailto:kontakt@skutesjon.se">kontakt@skutesjon.se</a></dd>
+      </dl>
+    </div>
+    <div class="map" id="map">
+      <svg class="map-fallback" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <rect width="400" height="400" fill="var(--surface-2)"/>
+        <path d="M-20 120c60 20 120 20 180 60s90 110 180 150" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 5"/>
+        <path d="M110 250c30-40 60-70 120-80 40-6 70 20 70 55 0 45-40 80-90 78-40-2-80-20-100-53z" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".28"/>
+        <circle cx="205" cy="215" r="5" fill="var(--moss)"/><circle cx="205" cy="215" r="16" stroke="var(--moss)" stroke-opacity=".5"/>
+        <text x="205" y="260" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="22" fill="currentColor">Skutesjön · Örby</text>
+        <text x="205" y="282" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" letter-spacing="2" fill="currentColor" fill-opacity=".6">57.489° N · 12.749° E</text>
+      </svg>
+      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=Skutesj%C3%B6v%C3%A4gen+27%2C+511+92+%C3%96rby" target="_blank" rel="noopener">Vägbeskrivning →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button class="totop" id="toTop" type="button" aria-label="Till toppen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<section class="nl-band" id="nyhetsbrev">
+  <div class="wrap nl-band-grid">
+    <div>
+      <p class="eyebrow">Nyhetsbrev</p>
+      <h2 style="margin-top:18px">Först att<br>få veta</h2>
+    </div>
+    <div>
+      <p class="lede">Lediga perioder, nya retreats och förhandsbesked om Yggdrasil – i din inkorg innan det syns någon annanstans.</p>
+        <form class="newsletter" id="newsletterForm" novalidate>
+        <label for="nl-email">Din e-post</label>
+        <div class="nl-row">
+          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="din@mejladress.se" required>
+          <button class="btn solid" type="submit">Anmäl dig</button>
+        </div>
+        <div class="toast" id="nl-toast" hidden>Tack! Ditt mejlprogram öppnas med anmälan ifylld – skicka så lägger vi till dig.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
 <section class="faq-sec" id="boende">
   <div class="wrap">
     <div class="faq-head">
@@ -917,103 +1015,6 @@ video{max-width:100%}
   </div>
 </section>
 
-<section class="events-sec" id="kalender">
-  <div class="wrap">
-    <h2>Kalender</h2>
-    <div class="ev-fb">
-      <p class="lede">Kakaoceremonier, retreats, bastukvällar och Yggdrasil – alla kommande evenemang läggs upp på vår Facebooksida. Där ser du datum, tider och hur du anmäler dig.</p>
-      <a class="btn solid" id="fbEvents" href="https://www.facebook.com/share/18jd11dMx2/" target="_blank" rel="noopener">Se evenemangen på Facebook →</a>
-    </div>
-  </div>
-</section>
-
-<section class="mailband" id="boka">
-  <div class="wrap mail-grid">
-    <div class="mail-left">
-      <p class="eyebrow">Kontakt</p>
-      <h2 class="mail-title">Skicka <em>ett mejl.</em></h2>
-      <p class="mail-lead">Det behöver inte vara färdigt. Svara på tre frågor så skriver vi mejlet åt dig. Vi återkommer inom några dagar med förslag på upplägg och pris.</p>
-      <div class="q3">
-        <fieldset class="q"><legend><span class="qn">1</span>Vad vill ni skapa?<span class="q-hint">Välj gärna flera</span></legend>
-          <div class="chips" data-key="type"><button type="button" class="chip" aria-pressed="false">Retreat &amp; yoga</button><button type="button" class="chip" aria-pressed="false">Ceremoni &amp; cirkel</button><button type="button" class="chip" aria-pressed="false">Kurs</button><button type="button" class="chip" aria-pressed="false">Bröllop &amp; firande</button><button type="button" class="chip" aria-pressed="false">Spa &amp; bastu</button><button type="button" class="chip" aria-pressed="false">Företagsretreat</button><button type="button" class="chip" aria-pressed="false" data-own="1">Något eget</button></div>
-          <label class="q-field" for="qOwn" id="qOwnWrap" hidden>Något eget<input id="qOwn" type="text" autocomplete="off" placeholder="t.ex. dansworkshop, släktträff eller sångcirkel"></label>
-        </fieldset>
-        <fieldset class="q"><legend><span class="qn">2</span>Hur många är ni?</legend>
-          <div class="chips" data-key="size"><button type="button" class="chip" aria-pressed="false">Under 10</button><button type="button" class="chip" aria-pressed="false">10–20</button><button type="button" class="chip" aria-pressed="false">20–40</button><button type="button" class="chip" aria-pressed="false">Fler än 40</button></div>
-          <p class="q-note" id="qNote40" hidden>Sovhuset rymmer ca 40. Vi löser gärna resten tillsammans.</p>
-        </fieldset>
-        <fieldset class="q"><legend><span class="qn">3</span>När och hur länge?</legend>
-          <div class="chips" data-key="len"><button type="button" class="chip" aria-pressed="false">En kväll</button><button type="button" class="chip" aria-pressed="false">En dag</button><button type="button" class="chip" aria-pressed="false">En helg</button><button type="button" class="chip" aria-pressed="false">En vecka</button></div>
-          <label class="q-field" for="qDates">Datum<input id="qDates" type="text" autocomplete="off" placeholder="t.ex. 6–8 november, eller våren 2027"></label>
-        </fieldset>
-        <label class="q-field" for="qIdea">Er idé med egna ord (valfritt)<textarea id="qIdea" rows="3" placeholder="Vad vill ni göra här?"></textarea></label>
-      </div>
-    </div>
-    <div class="mail-right">
-      <div class="draft" aria-label="Mejlutkast">
-        <dl class="draft-head"><dt>Till</dt><dd>kontakt@skutesjon.se</dd><dt>Ämne</dt><dd id="draftSubj">Förfrågan – hyra Skutesjön</dd></dl>
-        <pre id="draftBody"></pre>
-        <div class="draft-foot"><span class="draft-status" id="draftStatus" role="status" aria-live="polite"></span><button class="btn-line" id="copyDraft" type="button">Kopiera texten</button></div>
-      </div>
-      <div class="mail-actions">
-        <a class="mail-cta" id="mailBtn" href="mailto:kontakt@skutesjon.se">Mejla Skutesjön <span aria-hidden="true">→</span></a>
-        <span class="addr"><span class="addr-txt" id="addrTxt">kontakt@skutesjon.se</span><button class="btn-line light" id="copyAddr" type="button">Kopiera adress</button></span>
-      </div>
-      <p class="mail-help">Öppnas inget mejlprogram? Kopiera texten och klistra in den i ett nytt mejl.</p>
-    </div>
-  </div>
-</section>
-
-<section class="nl-band" id="nyhetsbrev">
-  <div class="wrap nl-band-grid">
-    <div>
-      <p class="eyebrow">Nyhetsbrev</p>
-      <h2 style="margin-top:18px">Först att<br>få veta</h2>
-    </div>
-    <div>
-      <p class="lede">Lediga perioder, nya retreats och förhandsbesked om Yggdrasil – i din inkorg innan det syns någon annanstans.</p>
-        <form class="newsletter" id="newsletterForm" novalidate>
-        <label for="nl-email">Din e-post</label>
-        <div class="nl-row">
-          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="din@mejladress.se" required>
-          <button class="btn solid" type="submit">Anmäl dig</button>
-        </div>
-        <div class="toast" id="nl-toast" hidden>Tack! Ditt mejlprogram öppnas med anmälan ifylld – skicka så lägger vi till dig.</div>
-      </form>
-    </div>
-  </div>
-</section>
-
-
-
-<section class="find" id="hitta">
-  <div class="wrap find-grid">
-    <div>
-      <h2>Hitta hit</h2>
-      <dl>
-        <dt>Adress</dt><dd>Skutesjövägen 27, 511 92 Örby</dd>
-        <dt>Med bil</dt><dd>Parkering finns vid infarten. Sista biten är grusväg.</dd>
-        <dt>Kollektivt</dt><dd>Närmaste station och busshållplats är Kinna. Vi hjälper till att samordna hämtning för grupper.</dd>
-        <dt>Kontakt</dt><dd><a href="mailto:kontakt@skutesjon.se">kontakt@skutesjon.se</a></dd>
-      </dl>
-    </div>
-    <div class="map" id="map">
-      <svg class="map-fallback" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <rect width="400" height="400" fill="var(--surface-2)"/>
-        <path d="M-20 120c60 20 120 20 180 60s90 110 180 150" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 5"/>
-        <path d="M110 250c30-40 60-70 120-80 40-6 70 20 70 55 0 45-40 80-90 78-40-2-80-20-100-53z" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".28"/>
-        <circle cx="205" cy="215" r="5" fill="var(--moss)"/><circle cx="205" cy="215" r="16" stroke="var(--moss)" stroke-opacity=".5"/>
-        <text x="205" y="260" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="22" fill="currentColor">Skutesjön · Örby</text>
-        <text x="205" y="282" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" letter-spacing="2" fill="currentColor" fill-opacity=".6">57.489° N · 12.749° E</text>
-      </svg>
-      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&destination=Skutesj%C3%B6v%C3%A4gen+27%2C+511+92+%C3%96rby" target="_blank" rel="noopener">Vägbeskrivning →</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<button class="totop" id="toTop" type="button" aria-label="Till toppen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="nl-pop" id="nlPop" role="dialog" aria-modal="true" aria-labelledby="nlPopTitle" hidden>
   <div class="nl-card">
     <button class="close" type="button" aria-label="Stäng">×</button>
