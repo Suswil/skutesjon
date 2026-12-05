@@ -683,6 +683,22 @@ video{max-width:100%}
 .ev-empty{padding:24px 0;color:var(--ink-soft)}
 .ev-note{margin-top:14px;font-size:.8rem;color:var(--ink-faint)}
 @media (max-width:560px){.ev-item{grid-template-columns:64px minmax(0,1fr)}.ev-date .d{font-size:1.9rem}}
+
+/* Hero-karusell */
+.hero-car{overflow:hidden;background:#22302A}
+.hc-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.hc-slide.is-on{opacity:1}
+.hc-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(246,245,240,.88);color:#22302A;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.18);transition:background .2s}
+.hc-arrow:hover{background:#fff}
+.hc-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hc-prev{left:16px}.hc-next{right:16px}
+.hc-dots{position:absolute;left:0;right:0;bottom:16px;z-index:2;display:flex;justify-content:center;gap:8px}
+.hc-dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(246,245,240,.55);cursor:pointer;transition:background .2s,transform .2s}
+.hc-dots button[aria-selected="true"]{background:#F6F5F0;transform:scale(1.3)}
+@media (max-width:560px){.hc-arrow{width:40px;height:40px}.hc-prev{left:10px}.hc-next{right:10px}}
+.hc-credit{position:absolute;right:14px;bottom:12px;z-index:2;margin:0;font-size:.7rem;letter-spacing:.04em;color:rgba(246,245,240,.85);text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
+@media (max-width:560px){.hc-credit{right:10px;bottom:34px}}
+@media (prefers-reduced-motion:reduce){.hc-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -709,7 +725,19 @@ video{max-width:100%}
 <main id="top">
 
 <section class="hero">
-  <img class="hero-bg no-zoom" src="img/skute-hero-1800.jpg" srcset="img/skute-hero-1200.jpg 1200w, img/skute-hero-1800.jpg 1800w, img/skute-hero-2600.jpg 2600w" sizes="(max-width:1240px) 100vw, 1240px" width="2600" height="1374" fetchpriority="high" decoding="async" alt="Skutesjön från ovan – gemenskapshuset mitt i granskogen, ån och ängen nedanför">
+  <div class="hero-bg hero-car" id="heroCar" role="region" aria-roledescription="karusell" aria-label="Bilder från Skutesjön">
+    <img class="hc-slide no-zoom is-on" src="img/skute-hero-1800.jpg" srcset="img/skute-hero-1200.jpg 1200w, img/skute-hero-1800.jpg 1800w, img/skute-hero-2600.jpg 2600w" sizes="(max-width:1240px) 100vw, 1240px" width="2600" height="1374" fetchpriority="high" decoding="async" style="object-position:50% 74%" alt="Skutesjön från ovan – gemenskapshuset mitt i granskogen, ån och ängen nedanför">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/cirkel-skog-1600.jpg" srcset="img/hero/cirkel-skog-900.jpg 900w, img/hero/cirkel-skog-1600.jpg 1600w, img/hero/cirkel-skog-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 74%" alt="Samling i cirkel bland granarna vid sjön">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/scen-1600.jpg" srcset="img/hero/scen-900.jpg 900w, img/hero/scen-1600.jpg 1600w, img/hero/scen-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 58%" alt="Hantverk och samtal på scenen en regnig festivaldag">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/tipi-kvall-1600.jpg" srcset="img/hero/tipi-kvall-900.jpg 900w, img/hero/tipi-kvall-1600.jpg 1600w, img/hero/tipi-kvall-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 38%" alt="Sång och gitarr runt elden inne i tipin">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/tipi-ang-1600.jpg" srcset="img/hero/tipi-ang-900.jpg 900w, img/hero/tipi-ang-1600.jpg 1600w, img/hero/tipi-ang-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 62%" alt="Workshop på ängen framför tipin en solig sommardag">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/dans-1600.jpg" srcset="img/hero/dans-900.jpg 900w, img/hero/dans-1600.jpg 1600w, img/hero/dans-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 42%" alt="Rörelse och dans barfota på ängen">
+    <img class="hc-slide no-zoom" data-credit="Foto: Daniel von Malmborg" src="img/hero/festtalt-1600.jpg" srcset="img/hero/festtalt-900.jpg 900w, img/hero/festtalt-1600.jpg 1600w, img/hero/festtalt-2400.jpg 2400w" sizes="(max-width:1240px) 100vw, 1240px" width="2400" height="1920" loading="lazy" decoding="async" style="object-position:50% 40%" alt="Dans och glädje i festivaltältet under Yggdrasil">
+    <button class="hc-arrow hc-prev" type="button" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="hc-arrow hc-next" type="button" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="hc-dots" role="tablist"></div>
+    <p class="hc-credit" aria-live="polite"></p>
+  </div>
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
     <p class="eyebrow light">Healingcenter · Nordisk natur</p>
@@ -1278,6 +1306,23 @@ body.lb-lock{overflow:hidden}
     var f=document.getElementById('m3'); f.classList.add('active');
     f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});
 })();
+</script>
+
+<script>
+(function(){var c=document.getElementById('heroCar');if(!c)return;
+var sl=[].slice.call(c.querySelectorAll('.hc-slide')),dots=c.querySelector('.hc-dots'),cr=c.querySelector('.hc-credit'),cur=0;
+sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Bild '+(k+1)+' av '+sl.length);b.onclick=function(){go(k)};dots.appendChild(b)});
+var db=[].slice.call(dots.children);
+function go(n){cur=(n+sl.length)%sl.length;var nx=sl[(cur+1)%sl.length];if(nx.loading==='lazy')nx.loading='eager';
+ sl.forEach(function(im,k){im.classList.toggle('is-on',k===cur);im.setAttribute('aria-hidden',k===cur?'false':'true')});
+ db.forEach(function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false')});cr.textContent=sl[cur].getAttribute('data-credit')||''}
+c.querySelector('.hc-prev').onclick=function(){go(cur-1)};
+c.querySelector('.hc-next').onclick=function(){go(cur+1)};
+c.tabIndex=-1;c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+var x0=null,y0=0;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));x0=null},{passive:true});
+setTimeout(function(){sl[1].loading='eager'},2500);
+go(0)})();
 </script>
 </body>
 </html>
