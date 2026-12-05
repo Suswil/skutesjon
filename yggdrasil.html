@@ -69,6 +69,7 @@ section{padding-block:clamp(72px,10vw,130px)}
 
 .photo{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface-2);max-width:100%}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo::after{content:"Foto: Daniel von Malmborg";position:absolute;right:8px;bottom:6px;z-index:1;font:500 .62rem/1.2 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:rgba(246,245,240,.88);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
 
 /* Hero – full-bleed video */
 .hero{position:relative;overflow:hidden;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;padding-block:clamp(96px,14vw,160px) clamp(48px,7vw,96px);background:var(--ground)}
@@ -524,7 +525,7 @@ body.lb-lock{overflow:hidden}
   function show(i){
     idx=(i+list.length)%list.length; var im=list[idx];
     big.src=im.currentSrc||im.src; big.alt=im.alt||'';
-    cnt.textContent=(idx+1)+' / '+list.length;
+    cnt.textContent=(idx+1)+' / '+list.length+'  ·  Foto: Daniel von Malmborg';
     var p=list[(idx+1)%list.length]; if(p){var pre=new Image();pre.src=p.currentSrc||p.src;}
   }
   function open(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.classList.add('lb-lock');lb.querySelector('.lb-close').focus();}
